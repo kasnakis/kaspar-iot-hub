@@ -36,7 +36,7 @@ def test_example_config_is_valid():
 
 
 @pytest.mark.parametrize("bad", [
-    {"file": {"format": "xml"}}, {"file": {"decimal": ",", "delimiter": ","}}, {"platform": {"protocol": "ftp"}},
+    {"file": {"format": "xml"}}, {"file": {"format": "csv", "decimal": ",", "delimiter": ","}}, {"platform": {"protocol": "ftp"}},
     {"timing": {"interval_min": 0}}, {"file": {"timezone": "Mars/Base"}},
 ])
 def test_invalid_settings(bad):

@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
-"""KasPar-IoT Logger Simulator: a virtual datalogger that writes data files and uploads them to the SFTP / FTPS inbox
-of a KasPar-IoT platform, like a real logger in the field.
+"""KasPar-IoT Logger Simulator: εικονικός datalogger που γράφει αρχεία δεδομένων και τα ανεβάζει στη θυρίδα SFTP / FTPS
+μιας πλατφόρμας KasPar-IoT, όπως ένας πραγματικός logger στο πεδίο.
 
-What it does
-  * Makes measurements every `interval_min` minutes for the series you define (daily cycle, random walk, rain events,
-    constant, sine, step, counter, uniform), optionally with gaps, spikes and duplicate rows.
-  * Every `upload_every_min` minutes it writes one file with the new rows and uploads it to the inbox of the device.
-    A failed upload keeps the rows and sends them with the next file (store and forward, as a logger does).
-  * Formats: generic CSV, HYDRAS 3 CSV export, Campbell TOA5, OTT MIS, Kisters ZRXP - the presets of the device profile
-    "Αρχείο datalogger" of KasPar-IoT.
-  * Uploads as <name>.part and renames it at the end, so the platform never reads a half-written file.
-  * Checks the identity of the server: the SFTP host key fingerprint (SHA256:...) or the SHA-256 of the FTPS
-    certificate, both shown on the device card in KasPar-IoT.
+Τι κάνει
+  * Κάθε `interval_min` λεπτά «μετρά» τις χρονοσειρές που ορίζετε (ημερήσιος κύκλος, τυχαίος περίπατος, βροχή σε
+    επεισόδια, σταθερή, ημιτονοειδής, βηματική, μετρητής, τυχαία), προαιρετικά με κενά, ακραίες τιμές και διπλές γραμμές.
+  * Κάθε `upload_every_min` λεπτά γράφει ένα αρχείο με τις νέες γραμμές και το ανεβάζει στη θυρίδα της συσκευής.
+    Αν η αποστολή αποτύχει, κρατά τις γραμμές και τις στέλνει με το επόμενο αρχείο (store and forward).
+  * Μορφές: γενικό CSV, HYDRAS 3 CSV, Campbell TOA5, OTT MIS, Kisters ZRXP: οι έτοιμες ρυθμίσεις του προφίλ
+    «Αρχείο datalogger» της KasPar-IoT.
+  * Ανεβάζει ως <όνομα>.part και μετονομάζει στο τέλος, ώστε η πλατφόρμα να μη διαβάσει ποτέ μισό αρχείο.
+  * Ελέγχει την ταυτότητα του server: fingerprint του κλειδιού SSH (SFTP) ή SHA-256 του πιστοποιητικού (FTPS),
+    όπως τα δείχνει η κάρτα της συσκευής.
 
-Usage
-  python kaspar_logger_sim.py                      interactive menu (logger-sim.json in this folder)
-  python kaspar_logger_sim.py run                  live: measure, write and upload until Ctrl+C
-  python kaspar_logger_sim.py once                 upload the rows due now and exit
-  python kaspar_logger_sim.py backfill 7           history of the last 7 days (one file per day), then exit
-  python kaspar_logger_sim.py preview              show the next file without uploading it
-  python kaspar_logger_sim.py test                 connect, check the fingerprint, log in, list the folder
-  python kaspar_logger_sim.py init                 write an example logger-sim.json
-  options: --config FILE   --dry-run (write the files to the output folder instead of uploading)   --verbose
+Χρήση
+  kaspar_logger_sim.py                    μενού (ρυθμίσεις στο logger-sim.json δίπλα στο πρόγραμμα)
+  kaspar_logger_sim.py run                ζωντανή λειτουργία μέχρι Ctrl+C
+  kaspar_logger_sim.py once               αποστολή των γραμμών που περιμένουν και έξοδος
+  kaspar_logger_sim.py backfill 7         ιστορικό 7 ημερών (ένα αρχείο ανά ημέρα) και έξοδος
+  kaspar_logger_sim.py preview            το επόμενο αρχείο, χωρίς αποστολή
+  kaspar_logger_sim.py test               σύνδεση, έλεγχος fingerprint, login, λίστα φακέλου
+  kaspar_logger_sim.py init               γράφει ένα logger-sim.json με παράδειγμα
+  επιλογές: --config ΑΡΧΕΙΟ   --dry-run (αρχεία στον φάκελο out αντί για αποστολή)   --verbose
 
-License: MIT. Part of kaspar-iot-hub (tools/kaspar-logger-sim).
+Άδεια: MIT. Μέρος του kaspar-iot-hub (tools/KasparIoT_Logger_Simulator).
 """
 from __future__ import annotations
 
@@ -47,46 +47,48 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 log = logging.getLogger("logger-sim")
 
 TELEMETRY_KEY = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
 FORMATS = ("csv", "hydras3", "toa5", "mis", "zrxp")
 FORMAT_LABELS = {
-    "csv": "Generic CSV (delimiter, decimal and time format of your choice)",
-    "hydras3": "HYDRAS 3 CSV export (Date;sensor;... - preset 'HYDRAS 3 · CSV export')",
-    "toa5": "Campbell Scientific TOA5 (.dat - preset 'Campbell Scientific · TOA5')",
-    "mis": "OTT MIS (preset 'OTT · MIS')",
-    "zrxp": "Kisters ZRXP (preset 'Kisters · ZRXP'), times in UTC",
+    "csv": "Γενικό CSV (διαχωριστικό, δεκαδικό και μορφή χρόνου της επιλογής σας)",
+    "hydras3": "HYDRAS 3 CSV export (Date;…): preset «HYDRAS 3 · CSV export»",
+    "toa5": "Campbell Scientific TOA5 (.dat): preset «Campbell Scientific · TOA5»",
+    "mis": "OTT MIS: preset «OTT · MIS»",
+    "zrxp": "Kisters ZRXP: preset «Kisters · ZRXP» (χρόνοι σε UTC)",
 }
 EXTENSIONS = {"csv": "csv", "hydras3": "csv", "toa5": "dat", "mis": "mis", "zrxp": "zrx"}
 PROTOCOLS = ("sftp", "ftps")
 DEFAULT_PORTS = {"sftp": 2222, "ftps": 2121}
+YES = ("y", "yes", "ν", "ναι", "nai")
 
 PATTERNS = {
-    # name: [(parameter, default, help)]
-    "daily_cycle": [("mean", 15.0, "average value"), ("amplitude", 5.0, "half of the day/night swing (negative = lowest "
-                    "in the afternoon, e.g. humidity)"), ("peak_hour", 15.0, "local hour of the highest value"),
-                    ("noise", 0.3, "random noise (standard deviation)")],
-    "random_walk": [("start", 1.0, "first value"), ("step", 0.02, "typical change per measurement")],
-    "rain": [("probability", 0.03, "chance that a rain event starts at a measurement (0..1)"),
-             ("max_rate", 2.0, "highest value during an event"), ("event_len", 6, "typical event length (measurements)")],
-    "constant": [("value", 12.6, "value"), ("noise", 0.02, "random noise (standard deviation)")],
-    "sine": [("mean", 0.0, "average value"), ("amplitude", 1.0, "amplitude"), ("period_min", 60.0, "period in minutes"),
-             ("noise", 0.0, "random noise (standard deviation)")],
-    "step": [("low", 0.0, "low value"), ("high", 1.0, "high value"), ("every", 6, "measurements per level")],
-    "counter": [("start", 0.0, "first value"), ("increment", 1.0, "added at every measurement")],
+    # όνομα: [(παράμετρος, προεπιλογή, εξήγηση)]
+    "daily_cycle": [("mean", 15.0, "μέση τιμή"),
+                    ("amplitude", 5.0, "μισή διαφορά ημέρας/νύχτας· αρνητικό = χαμηλότερο το απόγευμα, π.χ. υγρασία"),
+                    ("peak_hour", 15.0, "τοπική ώρα της μέγιστης τιμής"),
+                    ("noise", 0.3, "τυχαίος θόρυβος (τυπική απόκλιση)")],
+    "random_walk": [("start", 1.0, "πρώτη τιμή"), ("step", 0.02, "τυπική μεταβολή ανά μέτρηση")],
+    "rain": [("probability", 0.03, "πιθανότητα να αρχίσει βροχή σε μια μέτρηση (0..1)"),
+             ("max_rate", 2.0, "μέγιστη τιμή κατά τη βροχή"), ("event_len", 6, "τυπική διάρκεια (μετρήσεις)")],
+    "constant": [("value", 12.6, "τιμή"), ("noise", 0.02, "τυχαίος θόρυβος (τυπική απόκλιση)")],
+    "sine": [("mean", 0.0, "μέση τιμή"), ("amplitude", 1.0, "πλάτος"), ("period_min", 60.0, "περίοδος σε λεπτά"),
+             ("noise", 0.0, "τυχαίος θόρυβος (τυπική απόκλιση)")],
+    "step": [("low", 0.0, "χαμηλή τιμή"), ("high", 1.0, "υψηλή τιμή"), ("every", 6, "μετρήσεις σε κάθε επίπεδο")],
+    "counter": [("start", 0.0, "πρώτη τιμή"), ("increment", 1.0, "προσθέτει σε κάθε μέτρηση")],
     "uniform": [],
 }
 PATTERN_HELP = {
-    "daily_cycle": "day/night cycle (air temperature, humidity, radiation)",
-    "random_walk": "slow random changes (water level, soil moisture, pressure)",
-    "rain": "rain events: mostly 0, sometimes a few measurements with rain",
-    "constant": "almost constant (battery voltage, set point)",
-    "sine": "sine wave with a period in minutes",
-    "step": "alternates between two levels (pump on/off, gate)",
-    "counter": "always increasing (cumulative rain, energy, pulses)",
-    "uniform": "random values between min and max",
+    "daily_cycle": "ημερήσιος κύκλος (θερμοκρασία αέρα, υγρασία, ακτινοβολία)",
+    "random_walk": "αργές τυχαίες μεταβολές (στάθμη, υγρασία εδάφους, πίεση)",
+    "rain": "βροχή: συνήθως 0, κάποιες φορές μερικές μετρήσεις με βροχή",
+    "constant": "σχεδόν σταθερή (τάση μπαταρίας, σημείο ρύθμισης)",
+    "sine": "ημιτονοειδής με περίοδο σε λεπτά",
+    "step": "εναλλάσσεται ανάμεσα σε δύο επίπεδα (αντλία on/off, θυρόφραγμα)",
+    "counter": "πάντα αυξάνεται (αθροιστική βροχή, ενέργεια, παλμοί)",
+    "uniform": "τυχαίες τιμές ανάμεσα σε min και max",
 }
 
 DEFAULT_CONFIG = {
@@ -110,7 +112,7 @@ DEFAULT_CONFIG = {
         "timeout_s": 30,
     },
     "file": {
-        "format": "csv",
+        "format": "hydras3",
         "delimiter": ";",
         "decimal": ".",
         "time_column": "Time",
@@ -146,12 +148,43 @@ DEFAULT_CONFIG = {
     },
 }
 
+HELP_TEXT = """
+Τι είναι
+  Ένας εικονικός datalogger. Μετρά τις χρονοσειρές που ορίζετε, γράφει αρχεία όπως ένας πραγματικός logger και τα
+  ανεβάζει στη θυρίδα SFTP / FTPS μιας συσκευής της KasPar-IoT.
+
+Βήματα στην KasPar-IoT (μία φορά)
+  1. Η θυρίδα είναι ανοιχτή στον server (εντολή «kaspar-iot inbox») και η θύρα της ανοιχτή στο firewall
+     (SFTP 2222· FTPS 2121 και όλο το passive εύρος).
+  2. Συσκευές → Προφίλ συσκευών → Νέο προφίλ, μορφή «Αρχείο datalogger». Στις «Έτοιμες ρυθμίσεις» διαλέξτε αυτή
+     που ταιριάζει με τη μορφή του προσομοιωτή (επιλογή 2 του μενού):
+       hydras3 → «HYDRAS 3 · CSV export»       toa5 → «Campbell Scientific · TOA5» (+ ζώνη ώρας +02:00)
+       mis     → «OTT · MIS» (+ ζώνη +02:00)    zrxp → «Kisters · ZRXP»
+       csv     → ίδιο διαχωριστικό, δεκαδικό, μορφή και ζώνη χρόνου με τον προσομοιωτή
+     Δοκιμάστε με ένα αρχείο του προσομοιωτή (επιλογή 9 με --dry-run) στη «Δοκιμή με δείγμα» και αποθηκεύστε.
+  3. Σταθμός → Διαχείριση → Συσκευές → Νέα συσκευή με αυτό το προφίλ, ενεργή.
+  4. Κάρτα της συσκευής → «Αρχεία datalogger» → «Θυρίδα SFTP / FTPS» → «Δημιουργία λογαριασμού». Κρατήστε τον
+     χρήστη (= κλειδί της συσκευής), τον κωδικό (φαίνεται μία φορά) και το fingerprint.
+
+Βήματα εδώ
+  1) Πλατφόρμα: host (μόνο το όνομα, π.χ. kaspar-iot.com, χωρίς https://), χρήστης, fingerprint.
+     Κωδικός: καλύτερα σε μεταβλητή περιβάλλοντος, πριν ξεκινήσετε το πρόγραμμα:
+         $env:KASPAR_INBOX_PASSWORD = 'ο-κωδικός'
+  2) Μορφή αρχείου (ίδια με το προφίλ).        3) Χρονοσειρές (κλειδιά = ονόματα στηλών).
+  6) Δοκιμή σύνδεσης.   9) Ιστορικό ημερών.   10) Ζωντανή λειτουργία.
+
+Μετά το πρώτο αρχείο, στην κάρτα της συσκευής: «Κλειδιά χωρίς κανάλι» → ένα κανάλι ανά κλειδί προς τη χρονοσειρά του
+σταθμού → «Επανεπεξεργασία» για τα αρχεία που ήρθαν πριν από τα κανάλια.
+
+Με --dry-run τίποτα δεν στέλνεται: τα αρχεία γράφονται στον φάκελο «out» (για τη «Δοκιμή με δείγμα» του προφίλ).
+"""
+
 
 class SimError(Exception):
-    """A problem the user can fix (settings, connection, fingerprint)."""
+    """Πρόβλημα που διορθώνει ο χρήστης (ρυθμίσεις, σύνδεση, fingerprint)."""
 
 
-# ============================================================================ settings
+# ============================================================================ ρυθμίσεις
 def _merge(base: dict, extra: dict) -> dict:
     out = copy.deepcopy(base)
     for key, value in (extra or {}).items():
@@ -164,15 +197,16 @@ def _merge(base: dict, extra: dict) -> dict:
 
 def load_config(path: Path) -> dict:
     if not path.exists():
-        raise SimError(f"{path} does not exist: run 'init' or start the menu to create it")
+        raise SimError(f"το {path} δεν υπάρχει: τρέξτε «init» ή ανοίξτε το μενού για να δημιουργηθεί")
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
-        raise SimError(f"{path}: not valid JSON (line {exc.lineno}, column {exc.colno}): {exc.msg}")
+        raise SimError(f"{path}: δεν είναι έγκυρο JSON (γραμμή {exc.lineno}, στήλη {exc.colno}): {exc.msg}")
     if not isinstance(data, dict):
-        raise SimError(f"{path}: the settings must be a JSON object")
+        raise SimError(f"{path}: οι ρυθμίσεις πρέπει να είναι αντικείμενο JSON")
     cfg = _merge(DEFAULT_CONFIG, {k: v for k, v in data.items() if k != "series"})
     cfg["series"] = data.get("series", copy.deepcopy(DEFAULT_CONFIG["series"]))
+    cfg["platform"]["host"] = clean_host(cfg["platform"]["host"])
     validate_config(cfg)
     return cfg
 
@@ -183,59 +217,73 @@ def save_config(path: Path, cfg: dict) -> None:
     tmp.replace(path)
 
 
+def clean_host(text: str) -> str:
+    """«https://kaspar-iot.com/», «sftp://host:2222» → «kaspar-iot.com» / «host» (μόνο το όνομα ή η IP)."""
+    value = (text or "").strip()
+    value = re.sub(r"^[A-Za-z][A-Za-z0-9+.-]*://", "", value)
+    value = value.split("/")[0].split("@")[-1]
+    if value.startswith("["):                                  # [IPv6]:port
+        value = value[1:].split("]")[0]
+    elif value.count(":") == 1:                                # host:port
+        value = value.split(":")[0]
+    return value
+
+
 def validate_config(cfg: dict) -> None:
     p, f, t = cfg["platform"], cfg["file"], cfg["timing"]
     if p["protocol"] not in PROTOCOLS:
-        raise SimError('platform.protocol must be "sftp" or "ftps"')
+        raise SimError('platform.protocol: "sftp" ή "ftps"')
     if not isinstance(p["port"], int) or not 1 <= p["port"] <= 65535:
-        raise SimError("platform.port must be 1..65535")
+        raise SimError("platform.port: 1..65535")
+    if not p["host"]:
+        raise SimError("platform.host: δώστε το όνομα ή την IP της πλατφόρμας")
     if f["format"] not in FORMATS:
-        raise SimError(f"file.format must be one of: {', '.join(FORMATS)}")
+        raise SimError(f"file.format: ένα από {', '.join(FORMATS)}")
     if f["decimal"] not in (".", ","):
-        raise SimError('file.decimal must be "." or ","')
+        raise SimError('file.decimal: "." ή ","')
     if f["format"] == "csv":
         if f["delimiter"] not in (";", ",", "\t", "|"):
-            raise SimError('file.delimiter must be ";" "," "\\t" or "|"')
+            raise SimError('file.delimiter: ";" "," "\\t" ή "|"')
         if f["decimal"] == "," and f["delimiter"] == ",":
-            raise SimError('decimal "," needs another delimiter (";" is the usual one)')
+            raise SimError('με δεκαδικό "," χρειάζεται άλλο διαχωριστικό (συνήθως ";")')
     if f["encoding"] not in ("utf-8", "cp1253"):
-        raise SimError('file.encoding must be "utf-8" or "cp1253"')
+        raise SimError('file.encoding: "utf-8" ή "cp1253"')
     if f["newline"] not in ("crlf", "lf"):
-        raise SimError('file.newline must be "crlf" or "lf"')
+        raise SimError('file.newline: "crlf" ή "lf"')
     resolve_timezone(f["timezone"])
     for name in ("interval_min", "upload_every_min"):
         value = t[name]
         if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
-            raise SimError(f"timing.{name} must be a positive number of minutes")
+            raise SimError(f"timing.{name}: θετικός αριθμός λεπτών")
     if t["interval_min"] * 60 < 1:
-        raise SimError("timing.interval_min is too small")
+        raise SimError("timing.interval_min: πολύ μικρό")
     if not isinstance(cfg["series"], list) or not cfg["series"]:
-        raise SimError("define at least one series")
+        raise SimError("ορίστε τουλάχιστον μία χρονοσειρά")
     seen = set()
     for index, s in enumerate(cfg["series"], 1):
         key = s.get("key")
         if not isinstance(key, str) or not TELEMETRY_KEY.match(key):
-            raise SimError(f"series {index}: key must be 1..64 of letters, digits and _ . : -")
+            raise SimError(f"χρονοσειρά {index}: το κλειδί θέλει 1..64 λατινικά γράμματα, ψηφία και _ . : -")
         if key in seen:
-            raise SimError(f"series {index}: key {key} is used twice")
+            raise SimError(f"χρονοσειρά {index}: το κλειδί {key} υπάρχει δύο φορές")
         seen.add(key)
         if s.get("pattern") not in PATTERNS:
-            raise SimError(f"series {key}: pattern must be one of: {', '.join(PATTERNS)}")
+            raise SimError(f"χρονοσειρά {key}: μοτίβο ένα από {', '.join(PATTERNS)}")
         if s["pattern"] == "uniform" and (s.get("min") is None or s.get("max") is None):
-            raise SimError(f"series {key}: pattern uniform needs min and max")
+            raise SimError(f"χρονοσειρά {key}: το μοτίβο uniform θέλει min και max")
         if s.get("min") is not None and s.get("max") is not None and s["min"] > s["max"]:
-            raise SimError(f"series {key}: min is greater than max")
+            raise SimError(f"χρονοσειρά {key}: το min είναι μεγαλύτερο από το max")
     for name in ("gap_pct", "spike_pct", "duplicate_row_pct"):
         value = cfg["anomalies"][name]
         if not isinstance(value, (int, float)) or not 0 <= value <= 100:
-            raise SimError(f"anomalies.{name} must be 0..100")
+            raise SimError(f"anomalies.{name}: 0..100")
 
 
 _OFFSET = re.compile(r"^(?:UTC|GMT)?\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?$", re.I)
 
 
 def resolve_timezone(name: str):
-    """The same rules as KasPar-IoT: "UTC", fixed offsets ("+02:00", "UTC+2") or IANA names ("Europe/Athens")."""
+    """Ίδιοι κανόνες με την KasPar-IoT: «UTC», σταθερή διαφορά («+02:00», «UTC+2») ή όνομα IANA («Europe/Athens»)."""
     text = (name or "").strip()
     if not text or text.upper() in ("UTC", "GMT", "Z"):
         return timezone.utc
@@ -243,14 +291,14 @@ def resolve_timezone(name: str):
     if match:
         sign, hours, minutes = match.group(1), int(match.group(2)), int(match.group(3) or 0)
         if hours > 14 or minutes > 59:
-            raise SimError(f"time zone offset out of range: {text}")
+            raise SimError(f"ζώνη ώρας εκτός ορίων: {text}")
         delta = timedelta(hours=hours, minutes=minutes)
         return timezone(delta if sign == "+" else -delta)
     try:
         from zoneinfo import ZoneInfo
         return ZoneInfo(text)
     except Exception:
-        raise SimError(f"unknown time zone {text} (e.g. +02:00, UTC, Europe/Athens; on Windows install tzdata)")
+        raise SimError(f"άγνωστη ζώνη ώρας {text} (π.χ. +02:00, UTC, Europe/Athens· στα Windows χρειάζεται το tzdata)")
 
 
 def _sanitize(name: str) -> str:
@@ -258,9 +306,9 @@ def _sanitize(name: str) -> str:
     return name[:180] or "logger"
 
 
-# ============================================================================ values
+# ============================================================================ τιμές
 class Generator:
-    """Makes the values of the series; keeps what has to continue between runs in `state`."""
+    """Παράγει τις τιμές των χρονοσειρών· ό,τι πρέπει να συνεχίζει ανάμεσα σε εκτελέσεις μένει στο `state`."""
 
     def __init__(self, cfg: dict, state: dict, rng: random.Random | None = None):
         self.cfg = cfg
@@ -337,7 +385,7 @@ class Generator:
         return values
 
 
-# ============================================================================ files
+# ============================================================================ αρχεία
 def _fmt_number(value, decimals: int, decimal: str) -> str:
     text = f"{value:.{decimals}f}"
     return text.replace(".", ",") if decimal == "," else text
@@ -350,7 +398,7 @@ def _quote(text: str, delimiter: str) -> str:
 
 
 class _Stamp:
-    """datetime wrapper so name templates can use {end:%Y%m%d}."""
+    """Περιτύλιγμα datetime ώστε τα πρότυπα ονομάτων να δέχονται {end:%Y%m%d}."""
 
     def __init__(self, value: datetime):
         self.value = value
@@ -360,7 +408,7 @@ class _Stamp:
 
 
 def render(rows: list[tuple[datetime, dict]], cfg: dict, record_start: int = 1) -> str:
-    """The text of one data file with these rows (times UTC-aware; written in the file time zone)."""
+    """Το κείμενο ενός αρχείου με αυτές τις γραμμές (χρόνοι σε UTC· γράφονται στη ζώνη του αρχείου)."""
     f = cfg["file"]
     series = cfg["series"]
     tz = resolve_timezone(f["timezone"])
@@ -406,10 +454,10 @@ def render(rows: list[tuple[datetime, dict]], cfg: dict, record_start: int = 1) 
             for ts, values in rows:
                 v = values.get(s["key"])
                 if v is None:
-                    continue                    # MIS: a missing value is a missing line
+                    continue                    # MIS: η τιμή που λείπει είναι γραμμή που λείπει
                 local = ts.astimezone(tz)
                 lines.append(f"{local:%Y%m%d};{local:%H%M%S};{_fmt_number(v, dec[s['key']], '.')}")
-    else:                                       # zrxp, always UTC
+    else:                                       # zrxp, πάντα UTC
         station = f.get("station") or "0001"
         for s in series:
             cnr = s.get("sensor") or s["key"]
@@ -432,7 +480,7 @@ def file_name(cfg: dict, rows: list, seq: int) -> str:
                                                         "end": _Stamp(end), "seq": seq,
                                                         "ext": EXTENSIONS[cfg["file"]["format"]]})
     except (KeyError, ValueError, IndexError) as exc:
-        raise SimError(f"file.name_template: {exc} (fields: logger, start, end, seq, ext)")
+        raise SimError(f"file.name_template: {exc} (πεδία: logger, start, end, seq, ext)")
     return _sanitize(name)
 
 
@@ -440,12 +488,12 @@ def encode(text: str, cfg: dict) -> bytes:
     try:
         return text.encode(cfg["file"]["encoding"])
     except UnicodeEncodeError as exc:
-        raise SimError(f"a character cannot be written as {cfg['file']['encoding']}: {exc}")
+        raise SimError(f"ένας χαρακτήρας δεν γράφεται ως {cfg['file']['encoding']}: {exc}")
 
 
 # ============================================================================ fingerprints
 def sftp_fingerprint(key_bytes: bytes) -> str:
-    """OpenSSH style SHA256 fingerprint of a host key (the form the device card shows)."""
+    """Fingerprint SHA256 του κλειδιού SSH, στη μορφή του OpenSSH (όπως στην κάρτα της συσκευής)."""
     return "SHA256:" + base64.b64encode(hashlib.sha256(key_bytes).digest()).decode().rstrip("=")
 
 
@@ -468,15 +516,19 @@ def same_fingerprint(a: str, b: str) -> bool:
     return bool(a and b) and _normalize_fp(a) == _normalize_fp(b)
 
 
-# ============================================================================ upload
+# ============================================================================ αποστολή
+LOGIN_REFUSED = ("ο server αρνήθηκε τη σύνδεση: λάθος χρήστης (= κλειδί της συσκευής) ή κωδικός, η συσκευή δεν είναι "
+                 "ενεργή, ή ο λογαριασμός είναι κλειδωμένος (τα δείχνει η κάρτα της συσκευής· «Νέος κωδικός» ξεκλειδώνει)")
+
+
 class Uploader:
-    """One connection to the inbox; use as a context manager."""
+    """Μία σύνδεση με τη θυρίδα· χρήση ως context manager."""
 
     def __init__(self, cfg: dict, password: str, confirm_fingerprint=None):
         self.cfg = cfg
         self.p = cfg["platform"]
         self.password = password
-        self.confirm_fingerprint = confirm_fingerprint   # callable(kind, fingerprint) -> bool, or None
+        self.confirm_fingerprint = confirm_fingerprint   # callable(kind, fingerprint) -> bool, ή None
         self.new_fingerprint: str | None = None
 
     def _check(self, kind: str, actual: str) -> None:
@@ -484,20 +536,21 @@ class Uploader:
         expected = self.p.get(field) or ""
         if expected:
             if not same_fingerprint(expected, actual):
-                raise SimError(f"the {kind.upper()} identity of {self.p['host']} does not match!\n"
-                               f"  expected: {expected}\n  server:   {actual}\n"
-                               "Compare with the device card in KasPar-IoT. If the inbox was reinstalled, set the new "
-                               f"platform.{field}; otherwise do not connect.")
+                raise SimError(f"η ταυτότητα {kind.upper()} του {self.p['host']} ΔΕΝ ταιριάζει!\n"
+                               f"  αναμενόμενη: {expected}\n  του server:  {actual}\n"
+                               "Συγκρίνετε με την κάρτα της συσκευής. Αν η θυρίδα εγκαταστάθηκε από την αρχή, βάλτε "
+                               f"το νέο στο platform.{field}· αλλιώς μη συνδεθείτε.")
             return
         if self.confirm_fingerprint and self.confirm_fingerprint(kind, actual):
             self.new_fingerprint = actual
             return
         if self.p.get("trust_on_first_use"):
-            log.warning("%s fingerprint not set; trusting %s (trust_on_first_use)", kind.upper(), actual)
+            log.warning("δεν έχει οριστεί fingerprint %s· γίνεται δεκτό το %s (trust_on_first_use)", kind.upper(), actual)
             self.new_fingerprint = actual
             return
-        raise SimError(f"the {kind.upper()} fingerprint is not set. The server says:\n  {actual}\n"
-                       f"Check it on the device card in KasPar-IoT and put it in platform.{field}.")
+        raise SimError(f"δεν έχει οριστεί fingerprint {kind.upper()}. Ο server δηλώνει:\n  {actual}\n"
+                       f"Ελέγξτε το στην κάρτα της συσκευής και βάλτε το στο platform.{field}, ή συνδεθείτε μία "
+                       "φορά από το μενού.")
 
     def __enter__(self):
         if self.p["protocol"] == "sftp":
@@ -515,12 +568,13 @@ class Uploader:
         try:
             import paramiko
         except ImportError:
-            raise SimError("SFTP needs paramiko: pip install -r requirements.txt")
+            raise SimError("το SFTP θέλει το paramiko: pip install -r requirements.txt")
         timeout = self.p["timeout_s"]
         try:
             sock = socket.create_connection((self.p["host"], self.p["port"]), timeout=timeout)
         except OSError as exc:
-            raise SimError(f"cannot reach {self.p['host']}:{self.p['port']} ({exc}); check host, port and firewall")
+            raise SimError(f"δεν φτάνω στο {self.p['host']}:{self.p['port']} ({exc}). Ελέγξτε host, θύρα, ότι η "
+                           "θυρίδα είναι ανοιχτή και το firewall")
         self.transport = paramiko.Transport(sock)
         self.transport.banner_timeout = timeout
         try:
@@ -529,8 +583,7 @@ class Uploader:
             self.transport.auth_password(self.p["username"], self.password)
         except paramiko.AuthenticationException:
             self.close()
-            raise SimError("login refused: wrong username (= device key) or password, the device is not active, or "
-                           "the account is locked (the device card shows it)")
+            raise SimError(LOGIN_REFUSED)
         except paramiko.SSHException as exc:
             self.close()
             raise SimError(f"SFTP: {exc}")
@@ -545,7 +598,7 @@ class Uploader:
     def _open_ftps(self):
         context = ssl.create_default_context()
         context.check_hostname = False
-        context.verify_mode = ssl.CERT_NONE           # self-signed: the identity is the pinned fingerprint
+        context.verify_mode = ssl.CERT_NONE           # self-signed: η ταυτότητα είναι το fingerprint
         self.ftp = ftplib.FTP_TLS(context=context, timeout=self.p["timeout_s"])
         try:
             self.ftp.connect(self.p["host"], self.p["port"])
@@ -559,23 +612,22 @@ class Uploader:
                 self.ftp.cwd(base)
         except ftplib.error_perm as exc:
             self.close()
-            text = str(exc)
-            if text.startswith("530"):
-                raise SimError("login refused: wrong username (= device key) or password, the device is not active, "
-                               "or the account is locked (the device card shows it)")
-            raise SimError(f"FTPS: {text}")
+            if str(exc).startswith("530"):
+                raise SimError(LOGIN_REFUSED)
+            raise SimError(f"FTPS: {exc}")
         except (OSError, EOFError, ftplib.Error) as exc:
             self.close()
-            raise SimError(f"FTPS {self.p['host']}:{self.p['port']}: {exc}; check host, port, firewall and the passive ports")
+            raise SimError(f"FTPS {self.p['host']}:{self.p['port']}: {exc}. Ελέγξτε host, θύρα, firewall και τις "
+                           "passive θύρες")
 
-    # ---------------------------------------------------------------- common
+    # ---------------------------------------------------------------- κοινά
     def listdir(self) -> list[str]:
         if self.p["protocol"] == "sftp":
             return sorted(self.sftp.listdir(self.p.get("remote_dir") or "/"))
         return sorted(self.ftp.nlst())
 
     def upload(self, name: str, data: bytes) -> None:
-        """Uploads as <name>.part and renames: the platform ignores *.part until the file is complete."""
+        """Ανεβάζει ως <όνομα>.part και μετονομάζει: η πλατφόρμα αγνοεί τα *.part μέχρι να ολοκληρωθούν."""
         part = name + ".part"
         try:
             if self.p["protocol"] == "sftp":
@@ -588,7 +640,7 @@ class Uploader:
                 self.ftp.storbinary(f"STOR {part}", io.BytesIO(data))
                 self.ftp.rename(part, name)
         except (OSError, EOFError, ftplib.Error) as exc:
-            raise SimError(f"upload of {name} failed: {exc}")
+            raise SimError(f"η αποστολή του {name} απέτυχε: {exc}")
 
     def close(self):
         for attr in ("sftp", "transport"):
@@ -611,13 +663,25 @@ class Uploader:
             self.ftp = None
 
 
-# ============================================================================ simulator
+# ============================================================================ προσομοιωτής
 def _iso(ts: datetime) -> str:
     return ts.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def _parse_iso(text: str) -> datetime:
     return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def ask_password(prompt: str) -> str:
+    """Κρυφή πληκτρολόγηση. Στην κονσόλα των Windows το Ctrl+V δεν επικολλά εδώ: δεξί κλικ."""
+    print("  (ο κωδικός δεν φαίνεται καθώς γράφετε· για επικόλληση: ΔΕΞΙ ΚΛΙΚ, όχι Ctrl+V)")
+    for _ in range(3):
+        value = getpass.getpass(prompt)
+        if value:
+            print(f"  ✓ δόθηκε κωδικός ({len(value)} χαρακτήρες)")
+            return value
+        print("  ! κενός κωδικός· ξαναδοκιμάστε (δεξί κλικ για επικόλληση)")
+    return ""
 
 
 class Simulator:
@@ -634,7 +698,7 @@ class Simulator:
         self.gen = Generator(cfg, self.state, rng)
         self._password: str | None = None
 
-    # ---------------------------------------------------------------- state
+    # ---------------------------------------------------------------- κατάσταση
     def _path(self, name: str) -> Path:
         path = Path(name)
         return path if path.is_absolute() else self.base / path
@@ -651,7 +715,7 @@ class Simulator:
                 if isinstance(state, dict):
                     return {**self._fresh_state(), **state}
             except (OSError, json.JSONDecodeError):
-                log.warning("state file %s is not readable; starting fresh", self.state_path)
+                log.warning("το αρχείο κατάστασης %s δεν διαβάζεται· ξεκινά από την αρχή", self.state_path)
         return self._fresh_state()
 
     def save_state(self) -> None:
@@ -665,7 +729,7 @@ class Simulator:
         self.gen.state = self.state.setdefault("series_state", {})
         self.save_state()
 
-    # ---------------------------------------------------------------- time
+    # ---------------------------------------------------------------- χρόνος
     @property
     def interval(self) -> timedelta:
         return timedelta(seconds=round(self.cfg["timing"]["interval_min"] * 60))
@@ -680,10 +744,9 @@ class Simulator:
         return datetime.fromtimestamp(epoch - epoch % seconds, tz=timezone.utc)
 
     def sample_times(self, after: datetime, until: datetime) -> list[datetime]:
-        """Measurement times t with after < t <= until, on the interval grid."""
-        first = self._floor(after, self.interval) + self.interval
+        """Χρόνοι μέτρησης t με after < t <= until, πάνω στο πλέγμα του διαστήματος."""
         out = []
-        t = first
+        t = self._floor(after, self.interval) + self.interval
         while t <= until:
             out.append(t)
             t += self.interval
@@ -693,7 +756,7 @@ class Simulator:
         return self._floor(now, self.upload_every) + self.upload_every + timedelta(
             seconds=self.cfg["timing"].get("upload_delay_s", 0))
 
-    # ---------------------------------------------------------------- rows
+    # ---------------------------------------------------------------- γραμμές
     def make_rows(self, times: list[datetime]) -> list[tuple[datetime, dict]]:
         rows = [(t, self.gen.row(t)) for t in times]
         dup = self.cfg["anomalies"]["duplicate_row_pct"]
@@ -712,18 +775,19 @@ class Simulator:
     def _set_pending(self, rows) -> None:
         limit = int(self.cfg["timing"].get("max_pending_rows", 20000))
         if len(rows) > limit:
-            log.warning("logger memory full: %d rows waiting, the oldest %d are dropped", len(rows), len(rows) - limit)
+            log.warning("η μνήμη του logger γέμισε: %d γραμμές περιμένουν, χάνονται οι %d παλαιότερες",
+                        len(rows), len(rows) - limit)
             rows = rows[-limit:]
         self.state["pending"] = [[_iso(t), v] for t, v in rows]
 
     def collect(self, now: datetime | None = None) -> int:
-        """Makes the measurements that are due and adds them to the rows waiting for upload."""
+        """Κάνει τις μετρήσεις που οφείλονται και τις προσθέτει στις γραμμές που περιμένουν αποστολή."""
         now = now or self.clock()
         last = _parse_iso(self.state["last_ts"]) if self.state.get("last_ts") else None
         if last is None:
             last = self._floor(now, self.interval)
             self.state["last_ts"] = _iso(last)
-            log.info("first start: measuring from %s on (no history; use 'backfill' for that)", _iso(last))
+            log.info("πρώτη εκκίνηση: μετρήσεις από %s και μετά (χωρίς ιστορικό· γι' αυτό υπάρχει το backfill)", _iso(last))
             return 0
         times = self.sample_times(last, now)
         if not times:
@@ -733,35 +797,36 @@ class Simulator:
         self.state["last_ts"] = _iso(times[-1])
         return len(times)
 
-    # ---------------------------------------------------------------- files and upload
+    # ---------------------------------------------------------------- αρχεία και αποστολή
     def password(self) -> str:
         if self._password is not None:
             return self._password
         p = self.cfg["platform"]
         value = p.get("password") or os.environ.get(p.get("password_env") or "", "")
         if not value and self.interactive:
-            value = getpass.getpass(f"Inbox password of {p['username'] or '(username not set)'}: ")
+            value = ask_password(f"Κωδικός θυρίδας του {p['username'] or '(δεν έχει οριστεί χρήστης)'}: ")
         if not value:
-            raise SimError(f"no password: set platform.password, the environment variable {p.get('password_env')}, "
-                           "or run from the menu")
+            raise SimError(f"δεν δόθηκε κωδικός: ορίστε πριν την εκκίνηση τη μεταβλητή {p.get('password_env')} "
+                           f"($env:{p.get('password_env')} = 'ο-κωδικός'), ή το platform.password, ή δώστε τον από το "
+                           "μενού (δεξί κλικ για επικόλληση)")
         self._password = value
         return value
 
     def _confirm(self, kind: str, fingerprint: str) -> bool:
         if not self.interactive:
             return False
-        print(f"\nThe {kind.upper()} server {self.cfg['platform']['host']} identifies itself with:\n  {fingerprint}")
-        print("Compare it with the fingerprint on the device card in KasPar-IoT (Αρχεία datalogger → Θυρίδα).")
-        return input("Is it the same? Trust and save it [y/N]: ").strip().lower() in ("y", "yes", "ν", "ναι")
+        print(f"\nΟ server {kind.upper()} {self.cfg['platform']['host']} δηλώνει την ταυτότητα:\n  {fingerprint}")
+        print("Συγκρίνετε με το fingerprint της κάρτας της συσκευής (Αρχεία datalogger → Θυρίδα SFTP / FTPS).")
+        return input("Είναι ίδιο; Να το εμπιστευτώ και να το αποθηκεύσω; [ν/Ο]: ").strip().lower() in YES
 
     def _remember_fingerprint(self, up: Uploader) -> None:
         if up.new_fingerprint:
             self.cfg["platform"][f"{self.cfg['platform']['protocol']}_fingerprint"] = up.new_fingerprint
             save_config(self.cfg_path, self.cfg)
-            log.info("fingerprint saved to %s", self.cfg_path.name)
+            log.info("το fingerprint αποθηκεύτηκε στο %s", self.cfg_path.name)
 
     def build_files(self, rows, per_day: bool = False) -> list[tuple[str, bytes, int]]:
-        """[(name, bytes, values)] for these rows; per_day splits by local date (backfill)."""
+        """[(όνομα, bytes, τιμές)] για αυτές τις γραμμές· per_day = ένα αρχείο ανά τοπική ημέρα (backfill)."""
         if not rows:
             return []
         groups: list[list] = []
@@ -787,7 +852,7 @@ class Simulator:
         return files
 
     def deliver(self, files: list[tuple[str, bytes, int]]) -> int:
-        """Uploads (or, with --dry-run, writes) the files in order; returns how many were delivered."""
+        """Στέλνει (ή, με --dry-run, γράφει) τα αρχεία με τη σειρά· επιστρέφει πόσα παραδόθηκαν."""
         if not files:
             return 0
         if self.dry_run:
@@ -795,7 +860,7 @@ class Simulator:
             out.mkdir(parents=True, exist_ok=True)
             for name, data, values in files:
                 (out / name).write_bytes(data)
-                log.info("written %s (%d bytes, %d values) [dry run]", out / name, len(data), values)
+                log.info("γράφτηκε %s (%d bytes, %d τιμές) [δοκιμή χωρίς αποστολή]", out / name, len(data), values)
             return len(files)
         done = 0
         with Uploader(self.cfg, self.password(), self._confirm) as up:
@@ -805,49 +870,47 @@ class Simulator:
                 done += 1
                 self.state["files_sent"] = self.state.get("files_sent", 0) + 1
                 self.state["values_sent"] = self.state.get("values_sent", 0) + values
-                log.info("uploaded %s (%d bytes, %d values)", name, len(data), values)
+                log.info("στάλθηκε %s (%d bytes, %d τιμές)", name, len(data), values)
         return done
 
     def flush(self) -> bool:
-        """Uploads every waiting row as one file. On failure the rows stay for the next try."""
+        """Στέλνει όλες τις γραμμές που περιμένουν ως ένα αρχείο. Σε αποτυχία οι γραμμές μένουν για την επόμενη φορά."""
         rows = self._pending_rows()
         if not rows:
-            log.info("nothing to upload yet")
+            log.info("δεν υπάρχει ακόμα κάτι για αποστολή")
             return True
         seq, record = self.state.get("seq", 0), self.state.get("record", 0)
         files = self.build_files(rows)
         try:
             self.deliver(files)
         except SimError:
-            self.state["seq"], self.state["record"] = seq, record       # the same file next time
+            self.state["seq"], self.state["record"] = seq, record       # το ίδιο αρχείο την επόμενη φορά
             raise
         self.state["pending"] = []
         self.state["last_upload"] = _iso(self.clock())
         self.save_state()
         return True
 
-    # ---------------------------------------------------------------- commands
+    # ---------------------------------------------------------------- εντολές
     def once(self) -> None:
         now = self.clock()
         if not self.state.get("last_ts"):
-            start = now - self.upload_every
-            self.state["last_ts"] = _iso(self._floor(start, self.interval))
+            self.state["last_ts"] = _iso(self._floor(now - self.upload_every, self.interval))
         self.collect(now)
         self.save_state()
         self.flush()
 
     def backfill(self, days: float) -> None:
         now = self.clock()
-        start = now - timedelta(days=days)
-        times = self.sample_times(start, now)
+        times = self.sample_times(now - timedelta(days=days), now)
         if not times:
-            raise SimError("no measurement times in that period")
+            raise SimError("δεν υπάρχουν χρόνοι μέτρησης σε αυτό το διάστημα")
         last = _parse_iso(self.state["last_ts"]) if self.state.get("last_ts") else None
         if last and last > times[0]:
-            log.info("note: the period overlaps rows already made; the platform keeps the first value of a time")
+            log.info("σημείωση: το διάστημα επικαλύπτει γραμμές που έγιναν ήδη· η πλατφόρμα κρατά την πρώτη τιμή κάθε χρόνου")
         rows = self.make_rows(times)
         files = self.build_files(rows, per_day=True)
-        log.info("backfill: %d measurements from %s to %s in %d file(s)", len(times), _iso(times[0]), _iso(times[-1]),
+        log.info("ιστορικό: %d μετρήσεις από %s έως %s σε %d αρχείο(α)", len(times), _iso(times[0]), _iso(times[-1]),
                  len(files))
         self.deliver(files)
         if not last or last < times[-1]:
@@ -875,22 +938,22 @@ class Simulator:
             return up.listdir()
 
     def run(self, stop_after: float | None = None) -> None:
-        """Live: measure on the grid, upload every upload_every_min; Ctrl+C stops (the state is saved)."""
+        """Ζωντανά: μετρά στο πλέγμα, στέλνει κάθε upload_every_min· Ctrl+C σταματά (η κατάσταση αποθηκεύεται)."""
         t = self.cfg["timing"]
-        log.info("live: %s every %s min, upload every %s min to %s (%s); Ctrl+C to stop", self.cfg["logger"]["name"],
-                 t["interval_min"], t["upload_every_min"],
-                 "the output folder" if self.dry_run else f"{self.cfg['platform']['host']}:{self.cfg['platform']['port']}",
-                 self.cfg["file"]["format"])
+        target = "τον φάκελο out" if self.dry_run else f"{self.cfg['platform']['host']}:{self.cfg['platform']['port']}"
+        log.info("ζωντανά: %s, μέτρηση κάθε %s λεπτά, αποστολή κάθε %s λεπτά στο %s (%s). Ctrl+C για διακοπή",
+                 self.cfg["logger"]["name"], t["interval_min"], t["upload_every_min"], target, self.cfg["file"]["format"])
         started = time.monotonic()
         backoff = 60.0
         retry_at = None
         next_upload = self.next_upload_at(self.clock())
+        log.info("επόμενη αποστολή: %s", next_upload.astimezone(resolve_timezone(self.cfg["file"]["timezone"])).strftime("%H:%M:%S"))
         try:
             while True:
                 now = self.clock()
                 made = self.collect(now)
                 if made:
-                    log.debug("%d new measurement(s), %d row(s) waiting", made, len(self.state["pending"]))
+                    log.info("%d νέα μέτρηση(εις), %d γραμμή(ές) περιμένουν αποστολή", made, len(self.state["pending"]))
                     self.save_state()
                 due = now >= next_upload and (retry_at is None or now >= retry_at)
                 if due and self.state.get("pending"):
@@ -898,7 +961,8 @@ class Simulator:
                         self.flush()
                         backoff, retry_at = 60.0, None
                     except SimError as exc:
-                        log.error("%s; %d row(s) kept, next try in %d s", exc, len(self.state["pending"]), backoff)
+                        log.error("%s· κρατήθηκαν %d γραμμή(ές), νέα προσπάθεια σε %d s",
+                                  exc, len(self.state["pending"]), backoff)
                         retry_at = now + timedelta(seconds=backoff)
                         backoff = min(backoff * 2, 900.0)
                         self.save_state()
@@ -910,96 +974,123 @@ class Simulator:
                 wake = min(next_sample, next_upload, retry_at or next_upload)
                 time.sleep(max(0.5, min(30.0, (wake - self.clock()).total_seconds() + 0.2)))
         except KeyboardInterrupt:
-            log.info("stopped; %d row(s) waiting are kept for the next run", len(self.state.get("pending", [])))
+            log.info("διακοπή· οι %d γραμμή(ές) που περιμένουν κρατιούνται για την επόμενη εκτέλεση",
+                     len(self.state.get("pending", [])))
         finally:
             self.save_state()
 
 
-# ============================================================================ interactive menu
-def _ask(prompt: str, default=None, cast=str, choices=None):
+# ============================================================================ μενού
+def _ask(prompt: str, default=None, cast=str, choices=None, help_text: str | None = None):
+    if help_text:
+        print(f"  ℹ {help_text}")
     while True:
         shown = "" if default in (None, "") else f" [{default}]"
         text = input(f"{prompt}{shown}: ").strip()
         if not text:
             if default is None:
-                print("  a value is needed")
+                print("  χρειάζεται τιμή")
                 continue
             return default
         try:
             value = cast(text)
         except ValueError:
-            print("  not a valid value")
+            print("  μη έγκυρη τιμή")
             continue
         if choices and value not in choices:
-            print(f"  one of: {', '.join(map(str, choices))}")
+            print(f"  μία από: {', '.join(map(str, choices))}")
             continue
         return value
 
 
+def _yes(prompt: str, default: bool = False) -> bool:
+    answer = input(f"{prompt} [{'Ν/ο' if default else 'ν/Ο'}]: ").strip().lower()
+    return default if not answer else answer in YES
+
+
 def _optional_float(text: str):
-    return None if text.strip().lower() in ("-", "none", "") else float(text)
+    return None if text.strip().lower() in ("-", "none", "") else float(text.replace(",", "."))
+
+
+def _number(text: str) -> float:
+    return float(text.replace(",", "."))
 
 
 def _menu_platform(cfg: dict) -> None:
     p = cfg["platform"]
+    print("\n— Πλατφόρμα και λογαριασμός —")
     old = p["protocol"]
-    p["protocol"] = _ask("Protocol (sftp / ftps)", p["protocol"], str.lower, PROTOCOLS)
+    p["protocol"] = _ask("Πρωτόκολλο (sftp / ftps)", p["protocol"], str.lower, PROTOCOLS,
+                         "SFTP: μία θύρα, προτείνεται. FTPS: explicit TLS, θέλει και τις passive θύρες ανοιχτές.")
     if p["protocol"] != old and p["port"] == DEFAULT_PORTS[old]:
         p["port"] = DEFAULT_PORTS[p["protocol"]]
-    p["host"] = _ask("Host of the platform (name or IP)", p["host"])
-    p["port"] = _ask("Port", p["port"], int)
-    p["username"] = _ask("Username (= device key, shown on the device card)", p["username"] or None)
-    print("Password: leave empty to be asked at every start, or set the environment variable "
-          f"{p['password_env']} (recommended). Saving it in the settings file keeps it in plain text.")
-    if _ask("Save the password in the settings file? (y/n)", "n", str.lower, ("y", "n")) == "y":
-        p["password"] = getpass.getpass("Password: ")
+    host = _ask("Host της πλατφόρμας", p["host"], help_text="Μόνο το όνομα ή η IP, π.χ. kaspar-iot.com (χωρίς https:// και χωρίς θύρα).")
+    p["host"] = clean_host(host)
+    if p["host"] != host:
+        print(f"  → χρησιμοποιείται: {p['host']}")
+    p["port"] = _ask("Θύρα", p["port"], int, help_text="Η θύρα της θυρίδας: SFTP συνήθως 2222, FTPS 2121.")
+    p["username"] = _ask("Χρήστης", p["username"] or None,
+                         help_text="Ο «Χρήστης» της κάρτας της συσκευής (= κλειδί της συσκευής, π.χ. demo-sftp-1-d1).")
+    print("  ℹ Κωδικός: προτείνεται η μεταβλητή περιβάλλοντος πριν ξεκινήσετε το πρόγραμμα:\n"
+          f"      $env:{p['password_env']} = 'ο-κωδικός'\n"
+          "    Αλλιώς σας τον ζητά σε κάθε εκκίνηση. Αν τον αποθηκεύσετε εδώ, μένει ως απλό κείμενο στο αρχείο ρυθμίσεων.")
+    if _yes("Αποθήκευση του κωδικού στο αρχείο ρυθμίσεων;", False):
+        value = ask_password("Κωδικός: ")
+        if value:
+            p["password"] = value
+        else:
+            print("  ! δεν δόθηκε κωδικός· δεν αποθηκεύτηκε")
     else:
         p["password"] = ""
     field = f"{p['protocol']}_fingerprint"
-    print("Fingerprint: from the device card (Αρχεία datalogger → Θυρίδα SFTP / FTPS). Empty = you will be asked to "
-          "confirm it at the first connection.")
-    p[field] = _ask(f"{p['protocol'].upper()} fingerprint", p.get(field) or "-", str)
-    if p[field] == "-":
-        p[field] = ""
+    current = p.get(field) or "-"
+    value = _ask(f"Fingerprint {p['protocol'].upper()}", current, str,
+                 help_text="Από την κάρτα της συσκευής (Αρχεία datalogger → Θυρίδα SFTP / FTPS). "
+                           "«-» = θα σας ρωτήσει στην πρώτη σύνδεση.")
+    p[field] = "" if value == "-" else value.strip()
 
 
 def _menu_file(cfg: dict) -> None:
     f = cfg["file"]
+    print("\n— Μορφή αρχείου —")
+    print("  ℹ Πρέπει να ταιριάζει με τις «Ρυθμίσεις αρχείου» του προφίλ της συσκευής στην KasPar-IoT.")
     for i, fmt in enumerate(FORMATS, 1):
         print(f"  {i}) {fmt:8} {FORMAT_LABELS[fmt]}")
-    choice = _ask("Format", str(FORMATS.index(f["format"]) + 1), str, [str(i) for i in range(1, len(FORMATS) + 1)])
+    choice = _ask("Μορφή", str(FORMATS.index(f["format"]) + 1), str, [str(i) for i in range(1, len(FORMATS) + 1)])
     f["format"] = FORMATS[int(choice) - 1]
     if f["format"] == "csv":
-        f["delimiter"] = _ask('Delimiter (";" "," "tab" "|")', "tab" if f["delimiter"] == "\t" else f["delimiter"],
+        f["delimiter"] = _ask('Διαχωριστικό (";" "," "tab" "|")', "tab" if f["delimiter"] == "\t" else f["delimiter"],
                               lambda s: "\t" if s.lower() == "tab" else s, [";", ",", "\t", "|"])
-        f["decimal"] = _ask('Decimal mark ("." or ",")', f["decimal"], str, [".", ","])
-        f["time_column"] = _ask("Name of the time column", f["time_column"])
-        print("Time format: a strftime pattern (e.g. %Y-%m-%d %H:%M:%S or %d/%m/%Y %H:%M), iso or epoch.")
-        f["time_format"] = _ask("Time format", f["time_format"])
+        f["decimal"] = _ask('Δεκαδικό ("." ή ",")', f["decimal"], str, [".", ","])
+        f["time_column"] = _ask("Όνομα της στήλης χρόνου", f["time_column"])
+        f["time_format"] = _ask("Μορφή χρόνου", f["time_format"],
+                                help_text="Μοτίβο strftime, π.χ. %Y-%m-%d %H:%M:%S ή %d/%m/%Y %H:%M· ή iso, ή epoch.")
     if f["format"] in ("toa5", "mis", "zrxp"):
-        f["station"] = _ask("Station id / name written in the file", f["station"])
+        f["station"] = _ask("Κωδικός / όνομα σταθμού μέσα στο αρχείο", f["station"])
     if f["format"] != "zrxp":
-        print("Time zone of the times in the file. It must match the setting of the device profile in KasPar-IoT. "
-              "Loggers usually keep winter time all year: +02:00.")
-        f["timezone"] = _ask("Time zone (+02:00, UTC, Europe/Athens)", f["timezone"])
-    f["name_template"] = _ask("File name template (fields logger, start, end, seq, ext)", f["name_template"])
+        f["timezone"] = _ask("Ζώνη ώρας (+02:00, UTC, Europe/Athens)", f["timezone"],
+                             help_text="Ίδια με το προφίλ. Οι loggers κρατούν συνήθως χειμερινή ώρα όλο τον χρόνο: +02:00.")
+    f["name_template"] = _ask("Πρότυπο ονόματος αρχείου", f["name_template"],
+                              help_text="Πεδία: logger, start, end, seq, ext· π.χ. {logger}_{end:%Y%m%d_%H%M}_{seq:04d}.{ext}")
 
 
 def _menu_series_edit(s: dict) -> dict:
-    s["key"] = _ask("Key (column name; letters, digits, _ . : -)", s.get("key"))
-    s["unit"] = _ask("Unit (for your notes and TOA5/ZRXP)", s.get("unit", "-"))
+    s["key"] = _ask("Κλειδί (όνομα στήλης)", s.get("key"),
+                    help_text="Λατινικά γράμματα, ψηφία και _ . : - (π.χ. air_temperature). Αυτό βλέπει η πλατφόρμα.")
+    s["unit"] = _ask("Μονάδα (για σημείωση και για TOA5/ZRXP, «-» = καμία)", s.get("unit") or "-")
     if s["unit"] == "-":
         s["unit"] = ""
     for i, name in enumerate(PATTERNS, 1):
         print(f"  {i}) {name:12} {PATTERN_HELP[name]}")
     names = list(PATTERNS)
     current = str(names.index(s["pattern"]) + 1) if s.get("pattern") in PATTERNS else "1"
-    s["pattern"] = names[int(_ask("Pattern", current, str, [str(i) for i in range(1, len(names) + 1)])) - 1]
+    s["pattern"] = names[int(_ask("Μοτίβο", current, str, [str(i) for i in range(1, len(names) + 1)])) - 1]
     for name, default, help_text in PATTERNS[s["pattern"]]:
-        s[name] = _ask(f"  {name} ({help_text})", s.get(name, default), type(default) if not isinstance(default, int) else int)
-    s["decimals"] = _ask("Decimals", s.get("decimals", 2), int)
-    s["min"] = _ask("Minimum (- = none)", "-" if s.get("min") is None else s["min"], _optional_float)
-    s["max"] = _ask("Maximum (- = none)", "-" if s.get("max") is None else s["max"], _optional_float)
+        cast = int if isinstance(default, int) else _number
+        s[name] = _ask(f"  {name} ({help_text})", s.get(name, default), cast)
+    s["decimals"] = _ask("Δεκαδικά ψηφία", s.get("decimals", 2), int)
+    s["min"] = _ask("Ελάχιστο («-» = χωρίς)", "-" if s.get("min") is None else s["min"], _optional_float)
+    s["max"] = _ask("Μέγιστο («-» = χωρίς)", "-" if s.get("max") is None else s["max"], _optional_float)
     for k in ("min", "max"):
         if s[k] == "-":
             s[k] = None
@@ -1008,36 +1099,41 @@ def _menu_series_edit(s: dict) -> dict:
 
 
 def _menu_series(cfg: dict) -> None:
+    print("\n— Χρονοσειρές —")
+    print("  ℹ Κάθε χρονοσειρά γίνεται μία στήλη (ή ένα block στα MIS/ZRXP). Στην KasPar-IoT ορίζετε ένα κανάλι ανά κλειδί.")
     while True:
-        print("\nSeries:")
         for i, s in enumerate(cfg["series"], 1):
             params = ", ".join(f"{n}={s.get(n)}" for n, _, _ in PATTERNS[s["pattern"]])
             print(f"  {i}) {s['key']} [{s.get('unit', '')}] {s['pattern']} ({params}) min={s.get('min')} max={s.get('max')}")
-        action = _ask("a = add, e N = edit, r N = remove, Enter = back", "", str).lower()
+        action = _ask("a = προσθήκη, e N = αλλαγή, r N = αφαίρεση, Enter = πίσω", "", str).lower()
         if not action:
             return
         try:
-            if action == "a":
+            if action in ("a", "α"):
                 cfg["series"].append(_menu_series_edit({"pattern": "random_walk"}))
-            elif action[0] in "er":
+            elif action[0] in "erαδ":
                 index = int(action[1:].strip()) - 1
                 if not 0 <= index < len(cfg["series"]):
                     raise ValueError
-                if action[0] == "e":
+                if action[0] in "eα":
                     cfg["series"][index] = _menu_series_edit(dict(cfg["series"][index]))
                 elif len(cfg["series"]) > 1:
                     cfg["series"].pop(index)
                 else:
-                    print("  at least one series is needed")
+                    print("  χρειάζεται τουλάχιστον μία χρονοσειρά")
         except ValueError:
-            print("  e.g. 'e 2' or 'r 3'")
+            print("  π.χ. «e 2» ή «r 3»")
 
 
 def _menu_timing(cfg: dict) -> None:
     t = cfg["timing"]
-    t["interval_min"] = _ask("Measure every (minutes)", t["interval_min"], float)
-    t["upload_every_min"] = _ask("Upload every (minutes)", t["upload_every_min"], float)
-    t["upload_delay_s"] = _ask("Upload delay after the hour (seconds)", t["upload_delay_s"], int)
+    print("\n— Χρόνοι —")
+    t["interval_min"] = _ask("Μέτρηση κάθε (λεπτά)", t["interval_min"], _number,
+                             help_text="Κάθε πόσο «μετρά» ο logger. Συνήθως 10 ή 15 λεπτά.")
+    t["upload_every_min"] = _ask("Αποστολή κάθε (λεπτά)", t["upload_every_min"], _number,
+                                 help_text="Κάθε πόσο στέλνει αρχείο, στα όρια της ώρας (π.χ. 60 = κάθε :00). "
+                                           "Στο προφίλ βάλτε «Αναμενόμενο διάστημα» ίσο με αυτό σε δευτερόλεπτα.")
+    t["upload_delay_s"] = _ask("Καθυστέρηση μετά το όριο (δευτερόλεπτα)", t["upload_delay_s"], int)
     for name in ("interval_min", "upload_every_min"):
         if float(t[name]).is_integer():
             t[name] = int(t[name])
@@ -1045,17 +1141,63 @@ def _menu_timing(cfg: dict) -> None:
 
 def _menu_anomalies(cfg: dict) -> None:
     a = cfg["anomalies"]
-    print("Anomalies make the data look like a real field station, to test quality rules and alarms (0 = none).")
-    a["gap_pct"] = _ask("Missing values (% of values)", a["gap_pct"], float)
-    a["spike_pct"] = _ask("Spikes (% of values)", a["spike_pct"], float)
-    a["spike_factor"] = _ask("Spike size (x a quarter of min..max)", a["spike_factor"], float)
-    a["duplicate_row_pct"] = _ask("Duplicate rows (% of rows)", a["duplicate_row_pct"], float)
+    print("\n— Ανωμαλίες —")
+    print("  ℹ Κάνουν τα δεδομένα να μοιάζουν με πραγματικό σταθμό, για δοκιμή κανόνων ποιότητας και alarms (0 = καμία).")
+    a["gap_pct"] = _ask("Τιμές που λείπουν (% των τιμών)", a["gap_pct"], _number)
+    a["spike_pct"] = _ask("Ακραίες τιμές (% των τιμών)", a["spike_pct"], _number)
+    a["spike_factor"] = _ask("Μέγεθος ακραίας τιμής (× ¼ του min..max)", a["spike_factor"], _number)
+    a["duplicate_row_pct"] = _ask("Διπλές γραμμές (% των γραμμών)", a["duplicate_row_pct"], _number)
+
+
+def _menu_logger_name(cfg: dict) -> None:
+    cfg["logger"]["name"] = _sanitize(_ask("Όνομα του logger (μπαίνει στα ονόματα αρχείων)", cfg["logger"]["name"]))
+
+
+def _wizard(cfg_path: Path) -> None:
+    cfg = load_config(cfg_path)
+    print("\n=== Οδηγός πρώτης ρύθμισης ===")
+    print("Θα χρειαστείτε από την KasPar-IoT: τον χρήστη, τον κωδικό και το fingerprint από την κάρτα της συσκευής\n"
+          "(«Αρχεία datalogger» → «Θυρίδα SFTP / FTPS»), και το προφίλ της συσκευής με τις ρυθμίσεις αρχείου.\n"
+          "Για τα βήματα στην KasPar-IoT, επιλογή H του μενού.")
+    for step in (_menu_platform, _menu_file, _menu_timing):
+        step(cfg)
+        validate_config(cfg)
+        save_config(cfg_path, cfg)
+    print("\n  ✓ αποθηκεύτηκε. Επόμενα: 6 (δοκιμή σύνδεσης), 7 (προεπισκόπηση), 9 (ιστορικό), 10 (ζωντανά).")
+
+
+MENU = """\
+ Ρυθμίσεις
+   1) Πλατφόρμα και λογαριασμός   host, χρήστης, κωδικός, fingerprint
+   2) Μορφή αρχείου               ίδια με το προφίλ της συσκευής
+   3) Χρονοσειρές                 κλειδιά, μοτίβα, εύρος τιμών
+   4) Χρόνοι                      κάθε πόσο μετρά και κάθε πόσο στέλνει
+   5) Ανωμαλίες                   κενά, ακραίες τιμές, διπλές γραμμές
+  11) Όνομα logger
+ Ενέργειες
+   6) Δοκιμή σύνδεσης             fingerprint, login, λίστα φακέλου· δεν στέλνει τίποτα
+   7) Προεπισκόπηση               το επόμενο αρχείο, χωρίς αποστολή
+   8) Αποστολή τώρα               οι γραμμές που περιμένουν (την πρώτη φορά: της τελευταίας ώρας)
+   9) Ιστορικό (backfill)         μετρήσεις Ν ημερών, ένα αρχείο ανά ημέρα
+  10) Ζωντανή λειτουργία          μετρά και στέλνει μέχρι Ctrl+C
+  12) Μηδενισμός κατάστασης       ξεχνά πού σταμάτησε και τις γραμμές που περιμένουν
+ Άλλα
+   0) Οδηγός πρώτης ρύθμισης      H) Βοήθεια: τα βήματα στην KasPar-IoT      Q) Έξοδος"""
 
 
 def menu(cfg_path: Path, dry_run: bool) -> int:
-    if not cfg_path.exists():
+    first = not cfg_path.exists()
+    if first:
         save_config(cfg_path, DEFAULT_CONFIG)
-        print(f"Created {cfg_path} with example settings.")
+        print(f"Δημιουργήθηκε το {cfg_path} με ρυθμίσεις παραδείγματος.")
+    print(f"\nKasPar-IoT Logger Simulator {VERSION}: εικονικός datalogger για τη θυρίδα SFTP / FTPS της KasPar-IoT.")
+    if dry_run:
+        print("ΔΟΚΙΜΗ ΧΩΡΙΣ ΑΠΟΣΤΟΛΗ (--dry-run): τα αρχεία γράφονται στον φάκελο «out». Η δοκιμή σύνδεσης (6) συνδέεται κανονικά.")
+    if first and _yes("Να ξεκινήσει ο οδηγός πρώτης ρύθμισης;", True):
+        try:
+            _wizard(cfg_path)
+        except SimError as exc:
+            print(f"  ! {exc}")
     while True:
         try:
             cfg = load_config(cfg_path)
@@ -1065,48 +1207,58 @@ def menu(cfg_path: Path, dry_run: bool) -> int:
         print(f"\n=== KasPar-IoT Logger Simulator {VERSION} === {cfg_path}")
         if problem:
             print(f"  ! {problem}")
-            print("  Fix the file and press Enter, or Q to quit.")
-            if input("> ").strip().lower() == "q":
+            print("  Διορθώστε το αρχείο και πατήστε Enter, ή Q για έξοδο.")
+            if input("> ").strip().lower() in ("q", "ε"):
                 return 1
             continue
         p, f, t = cfg["platform"], cfg["file"], cfg["timing"]
-        print(f"  logger {cfg['logger']['name']} · {p['protocol'].upper()} {p['username'] or '?'}@{p['host']}:{p['port']}"
-              f" · {f['format']} · every {t['interval_min']} min, upload every {t['upload_every_min']} min"
-              f" · {len(cfg['series'])} series{' · DRY RUN' if dry_run else ''}")
-        print(" 1) Platform and account      2) File format        3) Series")
-        print(" 4) Timing                    5) Anomalies          6) Test connection")
-        print(" 7) Preview the next file     8) Upload once now    9) Backfill (history)")
-        print(" 10) Run live                 11) Logger name       12) Reset state    Q) Quit")
+        password = "κωδικός: αρχείο" if p["password"] else (
+            "κωδικός: μεταβλητή" if os.environ.get(p["password_env"] or "") else "κωδικός: θα ζητηθεί")
+        fp = "fingerprint ✓" if p.get(f"{p['protocol']}_fingerprint") else "fingerprint: θα ζητηθεί"
+        print(f"  {cfg['logger']['name']} · {p['protocol'].upper()} {p['username'] or '(χωρίς χρήστη)'}@{p['host']}:{p['port']}"
+              f" · {password} · {fp}")
+        print(f"  μορφή {f['format']} · μέτρηση κάθε {t['interval_min']}′, αποστολή κάθε {t['upload_every_min']}′"
+              f" · {len(cfg['series'])} χρονοσειρές{' · ΧΩΡΙΣ ΑΠΟΣΤΟΛΗ' if dry_run else ''}")
+        print(MENU)
         choice = input("> ").strip().lower()
-        if choice in ("q", "quit", "exit"):
+        if not choice:
+            continue
+        if choice in ("q", "quit", "exit", "ε"):
             return 0
         try:
+            if choice in ("h", "η", "?", "help"):
+                print(HELP_TEXT)
+                input("Enter για επιστροφή στο μενού...")
+                continue
+            if choice == "0":
+                _wizard(cfg_path)
+                continue
             if choice in ("1", "2", "3", "4", "5", "11"):
-                {"1": _menu_platform, "2": _menu_file, "3": _menu_series, "4": _menu_timing,
-                 "5": _menu_anomalies,
-                 "11": lambda c: c["logger"].__setitem__("name", _sanitize(_ask("Logger name", c["logger"]["name"])))
-                 }[choice](cfg)
+                {"1": _menu_platform, "2": _menu_file, "3": _menu_series, "4": _menu_timing, "5": _menu_anomalies,
+                 "11": _menu_logger_name}[choice](cfg)
                 validate_config(cfg)
                 save_config(cfg_path, cfg)
-                print("  saved")
+                print("  ✓ αποθηκεύτηκε")
                 continue
             sim = Simulator(cfg, cfg_path, interactive=True, dry_run=dry_run)
             if choice == "6":
                 names = sim.test()
-                print(f"  connected and logged in. Files in the folder: {', '.join(names) or '(none)'}")
+                print(f"  ✓ σύνδεση και login επιτυχή. Αρχεία στον φάκελο: {', '.join(names) or '(κανένα)'}")
             elif choice == "7":
                 print(sim.preview())
             elif choice == "8":
                 sim.once()
             elif choice == "9":
-                days = _ask("Days of history", 7.0, float)
+                days = _ask("Ημέρες ιστορικού", 2.0, _number)
                 sim.backfill(days)
             elif choice == "10":
                 sim.run()
             elif choice == "12":
-                if _ask("Forget the last time, the waiting rows and the counters? (y/n)", "n", str.lower, ("y", "n")) == "y":
+                if _yes("Να ξεχάσει τον τελευταίο χρόνο, τις γραμμές που περιμένουν και τους μετρητές;", False):
                     sim.reset_state()
-                    print("  state reset")
+                    print("  ✓ η κατάσταση μηδενίστηκε")
+            else:
+                print("  άγνωστη επιλογή")
         except SimError as exc:
             print(f"  ! {exc}")
         except (KeyboardInterrupt, EOFError):
@@ -1131,31 +1283,41 @@ def setup_logging(cfg: dict | None, base: Path, verbose: bool) -> None:
     logging.getLogger("paramiko").setLevel(logging.WARNING)
 
 
+def _console_utf8() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            if stream.encoding and stream.encoding.lower() not in ("utf-8", "utf8"):
+                stream.reconfigure(errors="replace")
+        except Exception:
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="KasPar-IoT Logger Simulator: a virtual datalogger for the SFTP / FTPS inbox.")
+    parser = argparse.ArgumentParser(
+        description="KasPar-IoT Logger Simulator: εικονικός datalogger για τη θυρίδα SFTP / FTPS της KasPar-IoT. "
+                    "Χωρίς εντολή ανοίγει το μενού.")
     parser.add_argument("command", nargs="?", default="menu",
-                        choices=["menu", "run", "once", "backfill", "preview", "test", "init"])
-    parser.add_argument("days", nargs="?", type=float, help="days of history (backfill)")
-    parser.add_argument("--config", default=None, help="settings file (default logger-sim.json next to the program)")
-    parser.add_argument("--dry-run", action="store_true", help="write the files to the output folder, do not upload")
-    parser.add_argument("--verbose", action="store_true")
+                        choices=["menu", "run", "once", "backfill", "preview", "test", "init"],
+                        help="menu (μενού), run (ζωντανά), once (αποστολή τώρα), backfill Ν (ιστορικό Ν ημερών), "
+                             "preview (επόμενο αρχείο), test (δοκιμή σύνδεσης), init (αρχείο ρυθμίσεων)")
+    parser.add_argument("days", nargs="?", type=float, help="ημέρες ιστορικού (για backfill)")
+    parser.add_argument("--config", default=None, help="αρχείο ρυθμίσεων (προεπιλογή: logger-sim.json δίπλα στο πρόγραμμα)")
+    parser.add_argument("--dry-run", action="store_true", help="γράφει τα αρχεία στον φάκελο out, χωρίς αποστολή")
+    parser.add_argument("--verbose", action="store_true", help="περισσότερα μηνύματα")
     parser.add_argument("--version", action="version", version=VERSION)
     args = parser.parse_args(argv)
 
-    here = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+    frozen = getattr(sys, "frozen", False)
+    here = Path(sys.executable).parent if frozen else Path(__file__).resolve().parent
     cfg_path = Path(args.config).resolve() if args.config else here / "logger-sim.json"
-    try:
-        if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
-            sys.stdout.reconfigure(errors="replace")
-    except Exception:
-        pass
+    _console_utf8()
 
     if args.command == "init":
         if cfg_path.exists():
-            print(f"{cfg_path} exists already; not overwritten")
+            print(f"το {cfg_path} υπάρχει ήδη· δεν αντικαταστάθηκε")
             return 1
         save_config(cfg_path, DEFAULT_CONFIG)
-        print(f"written {cfg_path}")
+        print(f"γράφτηκε το {cfg_path}")
         return 0
     if args.command == "menu":
         setup_logging(None, cfg_path.parent, args.verbose)
@@ -1164,6 +1326,11 @@ def main(argv: list[str] | None = None) -> int:
         except (KeyboardInterrupt, EOFError):
             print()
             return 0
+        except Exception as exc:                      # ώστε το παράθυρο του .exe να μην κλείσει χωρίς μήνυμα
+            print(f"\nΑπρόσμενο σφάλμα: {exc.__class__.__name__}: {exc}")
+            if frozen:
+                input("Enter για κλείσιμο...")
+            return 3
     try:
         cfg = load_config(cfg_path)
         setup_logging(cfg, cfg_path.parent, args.verbose)
@@ -1174,16 +1341,19 @@ def main(argv: list[str] | None = None) -> int:
             sim.once()
         elif args.command == "backfill":
             if not args.days or args.days <= 0:
-                raise SimError("backfill needs the number of days, e.g. backfill 7")
+                raise SimError("το backfill θέλει αριθμό ημερών, π.χ. backfill 7")
             sim.backfill(args.days)
         elif args.command == "preview":
             print(sim.preview())
         elif args.command == "test":
             names = sim.test()
-            print(f"connected and logged in. Files in the folder: {', '.join(names) or '(none)'}")
+            print(f"σύνδεση και login επιτυχή. Αρχεία στον φάκελο: {', '.join(names) or '(κανένα)'}")
         return 0
     except SimError as exc:
-        log.error("%s", exc) if logging.getLogger().handlers else print(f"error: {exc}", file=sys.stderr)
+        if logging.getLogger().handlers:
+            log.error("%s", exc)
+        else:
+            print(f"σφάλμα: {exc}", file=sys.stderr)
         return 2
 
 

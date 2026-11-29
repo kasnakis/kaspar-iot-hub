@@ -19,7 +19,7 @@
     "timeout_s": 30
   },
   "file": {
-    "format": "csv",
+    "format": "hydras3",
     "delimiter": ";",
     "decimal": ".",
     "time_column": "Time",
