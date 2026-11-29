@@ -2,6 +2,7 @@ name: Logger Simulator (tests and Windows .exe)
 
 on:
   push:
+    branches: ["main"]
     paths: ["tools/KasparIoT_Logger_Simulator/**", ".github/workflows/logger-sim.yml"]
     tags: ["logger-sim-v*"]
   pull_request:

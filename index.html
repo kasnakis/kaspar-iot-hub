@@ -392,10 +392,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
   <div class="wrap">
     <span class="eyebrow">Developers</span>
     <h2><span lang="el">Ανοιχτά εργαλεία για να συνδεθείτε γρήγορα</span><span lang="en">Open tools to get connected fast</span></h2>
-    <p class="lead" lang="el">Firmware δοκιμών, decoders και οδηγοί, ελεύθερα διαθέσιμα σε αυτό το repository. Λειτουργούν με το KasPar-IoT αλλά και με ThingsBoard ή οποιονδήποτε MQTT broker.</p>
-    <p class="lead" lang="en">Test firmware, decoders and guides, freely available in this repository. They work with KasPar-IoT, and also with ThingsBoard or any MQTT broker.</p>
+    <p class="lead" lang="el">Εργαλεία δοκιμών για κάθε τρόπο σύνδεσης (MQTT/TLS, LoRaWAN, αρχεία dataloggers με SFTP / FTPS), decoders και οδηγοί, ελεύθερα διαθέσιμα σε αυτό το repository. Τα firmware λειτουργούν και με ThingsBoard ή οποιονδήποτε MQTT broker.</p>
+    <p class="lead" lang="en">Test tools for every way of connecting (MQTT/TLS, LoRaWAN, datalogger files over SFTP / FTPS), decoders and guides, freely available in this repository. The firmware also works with ThingsBoard or any MQTT broker.</p>
 
-    <div class="grid g3 mt">
+    <div class="grid g2 mt">
       <div class="card fw">
         <h3>Universal ESP32 MQTT Client</h3>
         <p lang="el">Μετατρέπει ένα ESP32 σε παραμετροποιήσιμο εργαλείο δοκιμών MQTT. Όλες οι ρυθμίσεις γίνονται από ελληνικό μενού στο Serial, χωρίς νέο compile: Wi-Fi, broker, TLS/mTLS, topics, εικονικοί αισθητήρες, προφίλ.</p>
@@ -409,6 +409,13 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <p lang="en">Firmware for the Arduino MKR WAN 1310: OTAA on EU868, up to 8 virtual sensors, compact binary or JSON payloads, and menu-driven setup.</p>
         <div class="meta"><span>MKR WAN 1310</span><span>LoRaWAN · OTAA · EU868</span><span>v1.0.0-dev</span><span class="badge b-exp"><span lang="el">Πειραματικό</span><span lang="en">Experimental</span></span></div>
         <div class="links"><a href="https://github.com/kasnakis/kaspar-iot-hub/tree/main/firmware/KasparIoT_Universal_MKR1310">Code →</a><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/firmware/KasparIoT_Universal_MKR1310/README.md"><span lang="el">Οδηγός</span><span lang="en">Guide</span> →</a></div>
+      </div>
+      <div class="card fw">
+        <h3>Logger Simulator (SFTP / FTPS)</h3>
+        <p lang="el">Εικονικός datalogger για τον υπολογιστή: μετρά τις χρονοσειρές που ορίζετε, γράφει αρχεία όπως ένας πραγματικός logger και τα ανεβάζει στη θυρίδα SFTP / FTPS της πλατφόρμας. Ιστορικό ημερών με μία εντολή, κενά και ακραίες τιμές για δοκιμή κανόνων ποιότητας, ελληνικό μενού με οδηγό ρύθμισης.</p>
+        <p lang="en">A virtual datalogger for your computer: it measures the series you define, writes files like a real logger and uploads them to the SFTP / FTPS inbox of the platform. Days of history in one command, gaps and spikes to test quality rules, and a Greek setup menu.</p>
+        <div class="meta"><span>Windows .exe · Python</span><span>SFTP · FTPS</span><span>CSV · HYDRAS 3 · TOA5 · MIS · ZRXP</span><span>v1.1.0</span><span class="badge b-exp"><span lang="el">Πειραματικό</span><span lang="en">Experimental</span></span></div>
+        <div class="links"><a href="https://github.com/kasnakis/kaspar-iot-hub/tree/main/tools/KasparIoT_Logger_Simulator">Code →</a><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/tools/KasparIoT_Logger_Simulator/README.md"><span lang="el">Οδηγός</span><span lang="en">Guide</span> →</a><a href="https://github.com/kasnakis/kaspar-iot-hub/releases"><span lang="el">Λήψη .exe</span><span lang="en">Download .exe</span> →</a></div>
       </div>
       <div class="card fw">
         <h3>ChirpStack v4 Decoder</h3>
@@ -476,6 +483,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <li><a href="guides/KasPar-IoT_Platform_Admin_Manual_GR.pdf"><span lang="el">Εγχειρίδιο διαχειριστή πλατφόρμας (PDF)</span><span lang="en">Platform administrator manual (PDF, Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/firmware/KasparIoT_Universal_ESP32/README.md"><span lang="el">ESP32: εγκατάσταση, TLS, ThingsBoard, Mosquitto, mTLS</span><span lang="en">ESP32: setup, TLS, ThingsBoard, Mosquitto, mTLS (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/firmware/KasparIoT_Universal_MKR1310/README.md"><span lang="el">LoRaWAN με MKR 1310 και ChirpStack</span><span lang="en">LoRaWAN with MKR 1310 and ChirpStack (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/tools/KasparIoT_Logger_Simulator/README.md"><span lang="el">Logger Simulator: δοκιμή της θυρίδας SFTP / FTPS χωρίς datalogger</span><span lang="en">Logger Simulator: test the SFTP / FTPS inbox without a datalogger (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/thingsboard/README.md"><span lang="el">Σύνδεση ThingsBoard → KasPar-IoT (rule chain)</span><span lang="en">ThingsBoard → KasPar-IoT (rule chain, Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/https/README.md"><span lang="el">HTTPS με Let's Encrypt</span><span lang="en">HTTPS with Let's Encrypt (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/quality/README.md"><span lang="el">Ποιότητα δεδομένων και κατάλογος παραμέτρων</span><span lang="en">Data quality and parameter catalogue (Greek)</span></a></li>
