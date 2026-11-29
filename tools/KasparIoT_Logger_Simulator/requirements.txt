@@ -1,0 +1,2 @@
+paramiko>=3.4
+tzdata>=2024.1

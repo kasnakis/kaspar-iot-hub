@@ -1,0 +1,12 @@
+# your settings and the files the simulator writes
+logger-sim.json
+*.state.json
+*.log
+out/
+*.tmp
+__pycache__/
+build/
+dist/
+*.spec
+.venv/
+.venv-build/
