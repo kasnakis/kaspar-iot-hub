@@ -2,10 +2,10 @@
 // Δημόσιο template: ΜΗΝ βάζετε εδώ πραγματικά SSID, κωδικούς, tokens ή hostnames παραγωγής.
 // Public template: do NOT commit real SSIDs, passwords, tokens or production hostnames.
 // Όλες οι τιμές αλλάζουν από το μενού Serial και αποθηκεύονται στη συσκευή.
-// Οι προεπιλογές ακολουθούν τον οδηγό README.md (v1.0.1-dev).
+// Οι προεπιλογές ακολουθούν τον οδηγό README.md (v1.0.2-dev).
 #pragma once
 
-#define FIRMWARE_VERSION      "1.0.1-dev"
+#define FIRMWARE_VERSION      "1.0.2-dev"
 #define SERIAL_BAUD_RATE      115200
 #define NVS_NAMESPACE         "univmqtt"
 #define MAX_CERT_SIZE         16384
@@ -51,3 +51,13 @@
 // NTP (απαιτείται για επαλήθευση TLS / required for TLS validation)
 #define DEFAULT_NTP           "pool.ntp.org"
 #define DEFAULT_NTP2          "time.nist.gov"
+
+// Εφεδρικός (τρίτος) διακομιστής NTP / third NTP server (1.0.2-dev)
+#ifndef DEFAULT_NTP3
+#define DEFAULT_NTP3          "time.cloudflare.com"
+#endif
+
+// Μέγιστη αναμονή συγχρονισμού NTP / max NTP wait (ms)
+#ifndef NTP_WAIT_MS
+#define NTP_WAIT_MS           60000UL
+#endif
