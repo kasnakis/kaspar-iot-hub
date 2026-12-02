@@ -16,6 +16,16 @@
 
 Εδώ θα βρείτε οδηγούς, firmware δοκιμών, decoders, βοηθητικά εργαλεία και υλικό παρουσίασης. **Ο πηγαίος κώδικας της πλατφόρμας δεν περιλαμβάνεται.**
 
+### Αρχές σχεδιασμού
+
+1. **Απομόνωση οργανισμών στη βάση:** η PostgreSQL επιβάλλει με Row-Level Security ποιος βλέπει τι, όχι μόνο η εφαρμογή.
+2. **Ταυτότητα συσκευής με ACL στον broker:** κάθε συσκευή έχει δικό της token και δημοσιεύει μόνο στο δικό της topic· η ανάκληση ισχύει αμέσως.
+3. **Idempotency, `seq` και επιβεβαίωση:** οι επαναλήψεις δεν γράφονται δύο φορές· ένα μήνυμα επιβεβαιώνεται μόνο αφού αποθηκευτεί, και η προώθηση σε τρίτους κρατά κάθε τιμή στην ουρά μέχρι να την επιβεβαιώσει ο παραλήπτης.
+4. **Το ακατέργαστο μήνυμα μένει:** κάθε μήνυμα φυλάσσεται όπως ήρθε και ξαναεπεξεργάζεται όταν αλλάξει η αντιστοίχιση ή ο decoder.
+5. **Ποιότητα στον πυρήνα:** κανόνες, σημαίες ποιότητας, διορθώσεις με έγκριση και alarms είναι μέρος της ροής κάθε μέτρησης.
+
+Νέοι τύποι συσκευών προστίθενται με **adapters**: ένα πακέτο με κανάλια, μονάδες, κανόνες απόρριψης, alarms και δοκιμαστικά μηνύματα, που η πλατφόρμα ελέγχει πριν το δεχτεί, χωρίς αλλαγή κώδικα.
+
 | Φάκελος | Περιεχόμενο |
 |---|---|
 | [`index.html`](index.html) | Η σελίδα παρουσίασης (GitHub Pages), δίγλωσση |
@@ -44,6 +54,16 @@
 Public companion repository for **KasPar-IoT**, a multi-tenant IoT platform for environmental, hydrological, meteorological, geotechnical and industrial telemetry.
 
 It holds guides, test firmware, decoders, helper tools and presentation material. **The platform's source code is not included.**
+
+### Design principles
+
+1. **Tenant isolation in the database:** PostgreSQL enforces who sees what with Row-Level Security, not only the application.
+2. **Device identity with broker ACLs:** every device has its own token and publishes only to its own topic; revocation is immediate.
+3. **Idempotency, `seq` and acknowledgement:** retries are never stored twice; a message is acknowledged only after it is stored, and forwarding keeps each value queued until the receiver confirms it.
+4. **The raw message is kept:** every message is stored as it arrived and is reprocessed when a mapping or decoder changes.
+5. **Quality at the core:** rules, quality flags, approved corrections and alarms are part of every measurement's path.
+
+New device types are added with **adapters**: a package of channels, units, discard rules, alarms and test messages that the platform checks before accepting it, with no code change.
 
 | Folder | Contents |
 |---|---|

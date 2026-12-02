@@ -2,10 +2,10 @@
 // Δημόσιο template: ΜΗΝ βάζετε εδώ πραγματικά SSID, κωδικούς, tokens ή hostnames παραγωγής.
 // Public template: do NOT commit real SSIDs, passwords, tokens or production hostnames.
 // Όλες οι τιμές αλλάζουν από το μενού Serial και αποθηκεύονται στη συσκευή.
-// Οι προεπιλογές ακολουθούν τον οδηγό README.md (v1.0.2-dev).
+// Οι προεπιλογές ακολουθούν τον οδηγό README.md (v1.0.3-dev).
 #pragma once
 
-#define FIRMWARE_VERSION      "1.0.2-dev"
+#define FIRMWARE_VERSION      "1.0.3-dev"
 #define SERIAL_BAUD_RATE      115200
 #define NVS_NAMESPACE         "univmqtt"
 #define MAX_CERT_SIZE         16384

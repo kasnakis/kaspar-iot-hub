@@ -98,6 +98,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(22,41,77,.96);backdrop-f
 .ico{width:44px;height:44px;border-radius:12px;background:var(--sky);display:grid;place-items:center;margin-bottom:14px}
 .ico svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mt{margin-top:48px}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1100px){.g5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.g5{grid-template-columns:1fr}}
+.principle h3{font-size:1.02rem;margin:0 0 8px}
+.principle .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:.9rem;margin-bottom:12px}
 
 /* table */
 .tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);font-size:.95rem}
@@ -268,6 +273,35 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <div class="node"><span lang="el">Συσκευή</span><span lang="en">Device</span><small><span lang="el">token & κανάλια</span><span lang="en">token & channels</span></small></div><span class="arr">→</span>
       <div class="node"><span lang="el">Αισθητήρας</span><span lang="en">Sensor</span><small><span lang="el">χρονοσειρά</span><span lang="en">time series</span></small></div>
     </div>
+
+    <div class="center mt">
+      <span class="eyebrow"><span lang="el">Αρχές σχεδιασμού</span><span lang="en">Design principles</span></span>
+      <h2><span lang="el">Δεδομένα που μπορείτε να εμπιστευτείτε</span><span lang="en">Data you can trust</span></h2>
+      <p class="lead" lang="el">Πέντε επιλογές που ισχύουν για κάθε μέτρηση, από κάθε πηγή.</p>
+      <p class="lead" lang="en">Five choices that hold for every measurement, from every source.</p>
+    </div>
+    <div class="grid g5 mt">
+      <div class="card principle"><span class="n">1</span>
+        <h3><span lang="el">Απομόνωση οργανισμών στη βάση</span><span lang="en">Tenant isolation in the database</span></h3>
+        <p lang="el">Η PostgreSQL επιβάλλει με Row-Level Security ποιος βλέπει τι. Ένα λάθος στην εφαρμογή δεν αρκεί για να φανούν δεδομένα άλλου οργανισμού.</p>
+        <p lang="en">PostgreSQL enforces who sees what with Row-Level Security. A bug in the application is not enough to expose another tenant's data.</p></div>
+      <div class="card principle"><span class="n">2</span>
+        <h3><span lang="el">Ταυτότητα συσκευής με ACL στον broker</span><span lang="en">Device identity with broker ACLs</span></h3>
+        <p lang="el">Κάθε συσκευή έχει δικό της token και δημοσιεύει μόνο στο δικό της topic. Η ανάκληση ισχύει αμέσως.</p>
+        <p lang="en">Every device has its own token and can publish only to its own topic. Revocation takes effect immediately.</p></div>
+      <div class="card principle"><span class="n">3</span>
+        <h3><span lang="el">Idempotency, seq και επιβεβαίωση</span><span lang="en">Idempotency, seq and acknowledgement</span></h3>
+        <p lang="el">Οι επαναλήψεις δεν γράφονται δύο φορές. Ένα μήνυμα επιβεβαιώνεται μόνο αφού αποθηκευτεί, και η προώθηση σε τρίτους κρατά κάθε τιμή στην ουρά μέχρι να την επιβεβαιώσει ο παραλήπτης.</p>
+        <p lang="en">Retries are never stored twice. A message is acknowledged only after it is stored, and forwarding keeps each value queued until the receiver confirms it.</p></div>
+      <div class="card principle"><span class="n">4</span>
+        <h3><span lang="el">Το ακατέργαστο μήνυμα μένει</span><span lang="en">The raw message is kept</span></h3>
+        <p lang="el">Κάθε μήνυμα φυλάσσεται όπως ήρθε. Αν αλλάξει η αντιστοίχιση ή ο decoder, γίνεται νέα επεξεργασία χωρίς να ξαναστείλει η συσκευή.</p>
+        <p lang="en">Every message is stored as it arrived. When a mapping or decoder changes, it is reprocessed without the device sending it again.</p></div>
+      <div class="card principle"><span class="n">5</span>
+        <h3><span lang="el">Ποιότητα στον πυρήνα</span><span lang="en">Quality at the core</span></h3>
+        <p lang="el">Κανόνες, σημαίες ποιότητας, διορθώσεις με έγκριση και alarms είναι μέρος της ροής κάθε μέτρησης, όχι πρόσθετο.</p>
+        <p lang="en">Rules, quality flags, approved corrections and alarms are part of every measurement's path, not an add-on.</p></div>
+    </div>
   </div>
 </section>
 
@@ -330,6 +364,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <tr><td>CSV</td><td><span lang="el">Εισαγωγή ιστορικών σειρών μετρήσεων με πρότυπα και έλεγχο ποιότητας.</span><span lang="en">Import of historical measurement series with templates and quality checks.</span></td><td><span class="badge b-ok"><span lang="el">Διαθέσιμο</span><span lang="en">Available</span></span></td></tr>
         <tr><td><span lang="el">Εξωτερικός MQTT broker</span><span lang="en">External MQTT broker</span></td><td><span lang="el">Λήψη τηλεμετρίας από υπάρχοντα broker (EMQX, HiveMQ, Mosquitto, AWS IoT). Μόνο subscribe, με έγκριση των νέων συσκευών.</span><span lang="en">Receive telemetry from an existing broker (EMQX, HiveMQ, Mosquitto, AWS IoT). Subscribe-only, with approval of new devices.</span></td><td><span class="badge b-ok"><span lang="el">Διαθέσιμο</span><span lang="en">Available</span></span></td></tr>
         <tr><td>ThingsBoard</td><td><span lang="el">Και προς τις δύο κατευθύνσεις, με ThingsBoard CE, PE ή Cloud: λήψη μέσω rule chain και προώθηση μετρήσεων ως συσκευή gateway. Δέχεται και μηνύματα dataloggers με τη δική τους ώρα, χωρίς απώλειες πριν την έγκριση.</span><span lang="en">Both directions, with ThingsBoard CE, PE or Cloud: receive via a rule chain and forward measurements as a gateway device. Datalogger messages keep their own timestamps, and nothing is lost before approval.</span></td><td><span class="badge b-ok"><span lang="el">Διαθέσιμο</span><span lang="en">Available</span></span></td></tr>
+        <tr><td><span lang="el">Τύποι συσκευών (adapters)</span><span lang="en">Device types (adapters)</span></td><td><span lang="el">Κάθε τύπος συσκευής περιγράφεται με ένα πακέτο: κανάλια, μονάδες, κανόνες απόρριψης λανθασμένων τιμών, alarms και δοκιμαστικά μηνύματα. Η πλατφόρμα ελέγχει το πακέτο με τα δοκιμαστικά μηνύματα πριν το δεχτεί, και ένας νέος τύπος δεν χρειάζεται αλλαγή κώδικα. Πρώτοι: Milesight AT101 (LoRaWAN) και Shelly 1PM Mini Gen3 (MQTT).</span><span lang="en">Each device type is described by a package: channels, units, rules that discard invalid values, alarms and test messages. The platform checks the package against its test messages before accepting it, and a new type needs no code change. First adapters: Milesight AT101 (LoRaWAN) and Shelly 1PM Mini Gen3 (MQTT).</span></td><td><span class="badge b-ok"><span lang="el">Διαθέσιμο</span><span lang="en">Available</span></span></td></tr>
       </tbody>
     </table>
   </div>
@@ -372,8 +407,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <li lang="en">HTTPS with a free public certificate (Let's Encrypt) renewed automatically, and MQTT/TLS with certificates managed from the UI</li>
         <li lang="el">Έλεγχος έκθεσης στο internet και οδηγίες firewall μέσα στην εφαρμογή</li>
         <li lang="en">Internet exposure check and firewall guidance inside the app</li>
-        <li lang="el">Δίγλωσσο περιβάλλον, ώρα αποθήκευσης σε UTC και ζώνη ώρας ανά πηγή</li>
-        <li lang="en">Bilingual interface, UTC storage and a timezone per data source</li>
+        <li lang="el">Περιβάλλον στα ελληνικά, ώρα αποθήκευσης σε UTC και ζώνη ώρας ανά πηγή</li>
+        <li lang="en">Greek user interface, UTC storage and a timezone per data source</li>
       </ul>
     </div>
     <div class="terminal" aria-label="MQTT example"><span class="c"># <span lang="el">Αποστολή μέτρησης μέσω MQTT/TLS</span><span lang="en">Send a measurement over MQTT/TLS</span></span>
@@ -400,7 +435,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <h3>Universal ESP32 MQTT Client</h3>
         <p lang="el">Μετατρέπει ένα ESP32 σε παραμετροποιήσιμο εργαλείο δοκιμών MQTT. Όλες οι ρυθμίσεις γίνονται από ελληνικό μενού στο Serial, χωρίς νέο compile: Wi-Fi, broker, TLS/mTLS, topics, εικονικοί αισθητήρες, προφίλ.</p>
         <p lang="en">Turns an ESP32 into a configurable MQTT test tool. Everything is set from a serial menu, with no recompiling: Wi-Fi, broker, TLS/mTLS, topics, virtual sensors and presets.</p>
-        <div class="meta"><span>ESP32 / ESP32-S3</span><span>MQTT · TLS · mTLS</span><span>v1.0.2-dev</span><span class="badge b-exp"><span lang="el">Πειραματικό</span><span lang="en">Experimental</span></span></div>
+        <div class="meta"><span>ESP32 / ESP32-S3</span><span>MQTT · TLS · mTLS</span><span>v1.0.3-dev</span><span class="badge b-exp"><span lang="el">Πειραματικό</span><span lang="en">Experimental</span></span></div>
         <div class="links"><a href="https://github.com/kasnakis/kaspar-iot-hub/tree/main/firmware/KasparIoT_Universal_ESP32">Code →</a><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/firmware/KasparIoT_Universal_ESP32/README.md"><span lang="el">Οδηγός</span><span lang="en">Guide</span> →</a></div>
       </div>
       <div class="card fw">

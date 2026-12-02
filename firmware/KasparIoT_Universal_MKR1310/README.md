@@ -3,7 +3,7 @@
 Πειραματική έκδοση για Arduino MKR WAN 1310, ChirpStack v4, EU868, OTAA, Class A. Δεν απαιτείται Wi-Fi ή CA στη συσκευή. Συνδέστε κατάλληλη κεραία πριν την εκπομπή.
 
 ## Εγκατάσταση
-1. Αποσυμπιέστε το ZIP. Ανοίξτε το ομώνυμο `.ino` στο Arduino IDE.
+1. Κατεβάστε όλα τα αρχεία του φακέλου (ή όλο το repository με Code → Download ZIP) σε έναν φάκελο με όνομα `KasparIoT_Universal_MKR1310`. Ανοίξτε το ομώνυμο `.ino` στο Arduino IDE.
 2. Εγκαταστήστε Arduino SAMD Boards, MKRWAN (Arduino), FlashStorage (Arduino-compatible SAMD). Επιλέξτε Arduino MKR WAN 1310 και σωστή θύρα.
 3. Verify και Upload. Ανοίξτε Serial Monitor 115200, Newline. Πατήστε RESET ή στείλτε `setup`. Τα ελληνικά απαιτούν UTF-8.
 4. Αν το modem δεν αρχικοποιείται, ελέγξτε κεραία, πλακέτα, βιβλιοθήκη και firmware modem. Μην αναβαθμίσετε modem χωρίς τις επίσημες οδηγίες Arduino.
