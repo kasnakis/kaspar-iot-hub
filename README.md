@@ -24,7 +24,7 @@
 4. **Το ακατέργαστο μήνυμα μένει:** κάθε μήνυμα φυλάσσεται όπως ήρθε και ξαναεπεξεργάζεται όταν αλλάξει η αντιστοίχιση ή ο decoder.
 5. **Ποιότητα στον πυρήνα:** κανόνες, σημαίες ποιότητας, διορθώσεις με έγκριση και alarms είναι μέρος της ροής κάθε μέτρησης.
 
-Νέοι τύποι συσκευών προστίθενται με **adapters**: ένα πακέτο με κανάλια, μονάδες, κανόνες απόρριψης, alarms και δοκιμαστικά μηνύματα, που η πλατφόρμα ελέγχει πριν το δεχτεί, χωρίς αλλαγή κώδικα.
+Νέοι τύποι συσκευών προστίθενται με **adapters**: ένα πακέτο με κανάλια, μονάδες, κανόνες απόρριψης, alarms και δοκιμαστικά μηνύματα, που η πλατφόρμα ελέγχει πριν το δεχτεί, χωρίς αλλαγή κώδικα. Ο adapter προτείνει τα κανάλια στην έγκριση της συσκευής, κρατά συμβάντα και στοιχεία της συσκευής, γράφει το ιστορικό της με τη δική του ώρα και δείχνει ως προειδοποίηση ό,τι απέρριψε. Πρώτοι: Milesight AT101 (LoRaWAN) και Shelly 1PM Mini Gen3 (MQTT).
 
 | Φάκελος | Περιεχόμενο |
 |---|---|
@@ -63,7 +63,7 @@ It holds guides, test firmware, decoders, helper tools and presentation material
 4. **The raw message is kept:** every message is stored as it arrived and is reprocessed when a mapping or decoder changes.
 5. **Quality at the core:** rules, quality flags, approved corrections and alarms are part of every measurement's path.
 
-New device types are added with **adapters**: a package of channels, units, discard rules, alarms and test messages that the platform checks before accepting it, with no code change.
+New device types are added with **adapters**: a package of channels, units, discard rules, alarms and test messages that the platform checks before accepting it, with no code change. The adapter proposes the channels when a device is approved, keeps device events and attributes, stores the device's own history with its timestamps and shows what it discarded as a warning. First adapters: Milesight AT101 (LoRaWAN) and Shelly 1PM Mini Gen3 (MQTT).
 
 | Folder | Contents |
 |---|---|
