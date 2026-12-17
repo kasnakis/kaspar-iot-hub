@@ -9,6 +9,9 @@
 | [Σύνδεση ThingsBoard → KasPar-IoT: rule chain, HTTPS, μορφές μηνυμάτων](thingsboard/README.md) | Markdown + JSON | EL |
 | [HTTPS με δημόσιο πιστοποιητικό (Let's Encrypt): DNS, θύρα 80, ενεργοποίηση, ανανέωση](https/README.md) | Markdown | EL |
 | [Ποιότητα δεδομένων και κατάλογος παραμέτρων: κανόνες, πρόταση από τα δεδομένα, προεπισκόπηση, παραδείγματα (1.7.0)](quality/README.md) | Markdown | EL |
+| [Οθόνες πολλών σταθμών και «Βάρδια»: δημιουργία, γραφήματα και τιμές, οθόνη αίθουσας ελέγχου (1.10.0)](screens/README.md) | Markdown | EL |
+
+Τα δύο βιβλία (PDF / DOCX) περιγράφουν την έκδοση 1.6.0. Ό,τι ήρθε μετά είναι στους ξεχωριστούς οδηγούς. / The two manuals describe version 1.6.0; later features are in the separate guides.
 
 Τα screenshots είναι από εγκατάσταση επίδειξης με δοκιμαστικά δεδομένα. Χάρτες, κωδικοί 2FA, διευθύνσεις και ονόματα σταθμών έχουν θολωθεί. / Screenshots come from a demo installation with test data; maps, 2FA secrets, addresses and station names are blurred.
 

@@ -26,6 +26,8 @@
 
 Νέοι τύποι συσκευών προστίθενται με **adapters**: ένα πακέτο με κανάλια, μονάδες, κανόνες απόρριψης, alarms και δοκιμαστικά μηνύματα, που η πλατφόρμα ελέγχει πριν το δεχτεί, χωρίς αλλαγή κώδικα. Ο adapter προτείνει τα κανάλια στην έγκριση της συσκευής, κρατά συμβάντα και στοιχεία της συσκευής, γράφει το ιστορικό της με τη δική του ώρα και δείχνει ως προειδοποίηση ό,τι απέρριψε. Πρώτοι: Milesight AT101 (LoRaWAN), Shelly 1PM Mini Gen3 (MQTT) και insigh.io MET.io (μέσω ThingsBoard, με την ώρα του datalogger).
 
+Από την έκδοση **1.10.0**, **οθόνες πολλών σταθμών** δείχνουν μαζί τελευταίες τιμές και γραφήματα από έως 30 σταθμούς. Ο ρόλος «Βάρδια» τις ανοίγει μόνιμα σε αίθουσα ελέγχου, χωρίς πρόσβαση σε τίποτε άλλο ([οδηγός](guides/screens/README.md)).
+
 | Φάκελος | Περιεχόμενο |
 |---|---|
 | [`index.html`](index.html) | Η σελίδα παρουσίασης (GitHub Pages), δίγλωσση |
@@ -64,6 +66,8 @@ It holds guides, test firmware, decoders, helper tools and presentation material
 5. **Quality at the core:** rules, quality flags, approved corrections and alarms are part of every measurement's path.
 
 New device types are added with **adapters**: a package of channels, units, discard rules, alarms and test messages that the platform checks before accepting it, with no code change. The adapter proposes the channels when a device is approved, keeps device events and attributes, stores the device's own history with its timestamps and shows what it discarded as a warning. First adapters: Milesight AT101 (LoRaWAN), Shelly 1PM Mini Gen3 (MQTT) and insigh.io MET.io (via ThingsBoard, with the datalogger's own timestamps).
+
+Since version **1.10.0**, **multi-station screens** show latest values and charts from up to 30 stations together. A control-room role keeps them open permanently, with access to nothing else ([guide, in Greek](guides/screens/README.md)).
 
 | Folder | Contents |
 |---|---|
