@@ -251,6 +251,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <li><span lang="el">Ουρά μηνυμάτων με επαναλήψεις</span><span lang="en">Message queue with retries</span></li>
           <li><span lang="el">Κανόνες ποιότητας ανά οργανισμό</span><span lang="en">Per-tenant quality rules</span></li>
           <li><span lang="el">Χρονοσειρές σε PostgreSQL</span><span lang="en">Time series in PostgreSQL</span></li>
+          <li><span lang="el">Υπολογισμοί με τύπους</span><span lang="en">Formula calculations</span></li>
           <li><span lang="el">Καταγραφή κάθε ενέργειας</span><span lang="en">Audit trail for every action</span></li>
         </ul>
       </div>
@@ -260,7 +261,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <ul>
           <li><span lang="el">Χάρτης σταθμών</span><span lang="en">Station map</span></li>
           <li><span lang="el">Οθόνες πολλών σταθμών και βάρδιας</span><span lang="en">Multi-station and control-room screens</span></li>
-            <li><span lang="el">Ανάλυση χρονοσειρών</span><span lang="en">Time-series analysis</span></li>
+          <li><span lang="el">Ανάλυση χρονοσειρών</span><span lang="en">Time-series analysis</span></li>
           <li><span lang="el">Ειδοποιήσεις με email</span><span lang="en">Email alarms</span></li>
           <li><span lang="el">Εξαγωγές και αναφορές</span><span lang="en">Exports and reports</span></li>
         </ul>
@@ -340,18 +341,18 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <h3><span lang="el">Ανάλυση χρονοσειρών</span><span lang="en">Time-series analysis</span></h3>
         <p lang="el">Όλες οι χρονοσειρές ενός σταθμού σε μία οθόνη, με χρονικό παράθυρο της επιλογής σας και συγκεντρωτικές λήψεις.</p>
         <p lang="en">All of a station's time series on one screen, with a time window of your choice and aggregated downloads.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11"/></svg></div>
+        <h3><span lang="el">Υπολογισμοί με τύπους</span><span lang="en">Formula calculations</span></h3>
+        <p lang="el">Νέες χρονοσειρές από υπάρχουσες, π.χ. παροχή από στάθμη και ταχύτητα. Προεπισκόπηση στα δικά σας δεδομένα, υπολογισμός παρελθόντος και ιστορικό αλλαγών, χωρίς κώδικα.</p>
+        <p lang="en">New time series from existing ones, e.g. discharge from level and velocity. Preview on your own data, computation of the past and a change history, with no code.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div>
         <h3><span lang="el">Ειδοποιήσεις</span><span lang="en">Alarms</span></h3>
         <p lang="el">Συναγερμοί από τους ίδιους κανόνες ποιότητας, με email μόνο σε μέλη του οργανισμού.</p>
         <p lang="en">Alarms built from the same quality rules, emailed only to members of the organisation.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/></svg></div>
-        <h3><span lang="el">Οθόνες πολλών σταθμών</span><span lang="en">Multi-station screens</span></h3>
-        <p lang="el">Τελευταίες τιμές και γραφήματα από έως 30 σταθμούς μαζί, με τις τιμές κάτω από κάθε γράφημα, τα όρια των κανόνων και λήψη σε CSV ή εικόνα.</p>
-        <p lang="en">Latest values and charts from up to 30 stations together, with the values under every chart, the limits of your rules, and CSV or image downloads.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3><span lang="el">Οθόνη βάρδιας</span><span lang="en">Control-room display</span></h3>
-        <p lang="el">Ξεχωριστός ρόλος για οθόνη που μένει ανοιχτή: βλέπει μόνο όσες οθόνες του ανατεθούν, τις εναλλάσσει και δείχνει καθαρά πότε χάθηκε η σύνδεση.</p>
-        <p lang="en">A separate role for a display that stays on: it sees only the screens assigned to it, rotates them, and clearly shows when the connection is lost.</p></div>
+        <h3><span lang="el">Οθόνες και βάρδια</span><span lang="en">Screens and control room</span></h3>
+        <p lang="el">Τελευταίες τιμές και γραφήματα από έως 30 σταθμούς μαζί. Ο ρόλος «Βάρδια» τις κρατά ανοιχτές σε αίθουσα ελέγχου και δείχνει καθαρά πότε χάθηκε η σύνδεση.</p>
+        <p lang="en">Latest values and charts from up to 30 stations together. The control-room role keeps them open and clearly shows when the connection is lost.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h10M4 17h6"/><path d="M15 16l2 2 4-5"/></svg></div>
         <h3><span lang="el">Κανάλια σε ένα βήμα</span><span lang="en">Channels in one step</span></h3>
         <p lang="el">Η πλατφόρμα διαβάζει τι στέλνει μια νέα συσκευή και προτείνει όνομα, μονάδα και παράμετρο για κάθε κλειδί. Προειδοποιεί όταν μια συσκευή επικοινωνεί αλλά δεν αποθηκεύεται τίποτα.</p>
@@ -536,8 +537,13 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/firmware/KasparIoT_Universal_ESP32/README.md"><span lang="el">ESP32: εγκατάσταση, TLS, ThingsBoard, Mosquitto, mTLS</span><span lang="en">ESP32: setup, TLS, ThingsBoard, Mosquitto, mTLS (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/firmware/KasparIoT_Universal_MKR1310/README.md"><span lang="el">LoRaWAN με MKR 1310 και ChirpStack</span><span lang="en">LoRaWAN with MKR 1310 and ChirpStack (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/tools/KasparIoT_Logger_Simulator/README.md"><span lang="el">Logger Simulator: δοκιμή της θυρίδας SFTP / FTPS χωρίς datalogger</span><span lang="en">Logger Simulator: test the SFTP / FTPS inbox without a datalogger (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/docker/README.md"><span lang="el">Εγκατάσταση με Docker</span><span lang="en">Installation with Docker (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/lorawan/README.md"><span lang="el">LoRaWAN μέσω ChirpStack</span><span lang="en">LoRaWAN via ChirpStack (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/shelly/README.md"><span lang="el">Συσκευές Shelly με MQTT</span><span lang="en">Shelly devices over MQTT (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/files/README.md"><span lang="el">Dataloggers και εισαγωγή CSV</span><span lang="en">Dataloggers and CSV import (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/thingsboard/README.md"><span lang="el">Σύνδεση ThingsBoard → KasPar-IoT (rule chain)</span><span lang="en">ThingsBoard → KasPar-IoT (rule chain, Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/https/README.md"><span lang="el">HTTPS με Let's Encrypt</span><span lang="en">HTTPS with Let's Encrypt (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/calculations/README.md"><span lang="el">Υπολογισμοί με τύπους</span><span lang="en">Formula calculations (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/screens/README.md"><span lang="el">Οθόνες πολλών σταθμών και «Βάρδια»</span><span lang="en">Multi-station screens and control-room display (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/quality/README.md"><span lang="el">Ποιότητα δεδομένων και κατάλογος παραμέτρων</span><span lang="en">Data quality and parameter catalogue (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/tree/main/guides"><span lang="el">Όλοι οι οδηγοί</span><span lang="en">All guides</span></a></li>

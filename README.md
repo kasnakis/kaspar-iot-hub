@@ -28,6 +28,8 @@
 
 Από την έκδοση **1.10.0**, **οθόνες πολλών σταθμών** δείχνουν μαζί τελευταίες τιμές και γραφήματα από έως 30 σταθμούς. Ο ρόλος «Βάρδια» τις ανοίγει μόνιμα σε αίθουσα ελέγχου, χωρίς πρόσβαση σε τίποτε άλλο ([οδηγός](guides/screens/README.md)).
 
+Από την έκδοση **1.11.0**, **υπολογισμοί με τύπους** φτιάχνουν νέες χρονοσειρές από υπάρχουσες, π.χ. παροχή από στάθμη και ταχύτητα. Ο διαχειριστής γράφει ή διαλέγει τον τύπο, βλέπει προεπισκόπηση στα δικά του δεδομένα και τον ενεργοποιεί, χωρίς κώδικα ([οδηγός](guides/calculations/README.md)).
+
 | Φάκελος | Περιεχόμενο |
 |---|---|
 | [`index.html`](index.html) | Η σελίδα παρουσίασης (GitHub Pages), δίγλωσση |
@@ -68,6 +70,8 @@ It holds guides, test firmware, decoders, helper tools and presentation material
 New device types are added with **adapters**: a package of channels, units, discard rules, alarms and test messages that the platform checks before accepting it, with no code change. The adapter proposes the channels when a device is approved, keeps device events and attributes, stores the device's own history with its timestamps and shows what it discarded as a warning. First adapters: Milesight AT101 (LoRaWAN), Shelly 1PM Mini Gen3 (MQTT) and insigh.io MET.io (via ThingsBoard, with the datalogger's own timestamps).
 
 Since version **1.10.0**, **multi-station screens** show latest values and charts from up to 30 stations together. A control-room role keeps them open permanently, with access to nothing else ([guide, in Greek](guides/screens/README.md)).
+
+Since version **1.11.0**, **formula calculations** create new time series from existing ones, e.g. discharge from water level and flow velocity. An administrator writes or picks the formula, previews it on real data and activates it, with no code ([guide, in Greek](guides/calculations/README.md)).
 
 | Folder | Contents |
 |---|---|

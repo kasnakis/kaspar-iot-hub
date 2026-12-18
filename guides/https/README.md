@@ -87,7 +87,8 @@ browsers πρέπει να χρησιμοποιούν το όνομα.
 - **Browsers / κινητά:** `https://<όνομα>:<θύρα HTTPS>` χωρίς προειδοποίηση και χωρίς εισαγωγή της CA.
 - **ThingsBoard:** η σελίδα Συσκευές → ThingsBoard δίνει τη διεύθυνση «από το internet» και **Credentials: Anonymous**
   ([οδηγός ThingsBoard](../thingsboard/README.md), ενότητα 3).
-- **ChirpStack συνεργάτη μέσω internet:** η διεύθυνση «από το internet» της σελίδας LoRaWAN, χωρίς εισαγωγή της CA.
+- **ChirpStack συνεργάτη μέσω internet:** η διεύθυνση «από το internet» της σελίδας LoRaWAN, χωρίς εισαγωγή της CA
+  ([οδηγός LoRaWAN](../lorawan/README.md), διάταξη Β).
 - **ESP32 (MQTT/TLS):** καμία αλλαγή.
 
 ## 6. Αν κάτι δεν πάει καλά
