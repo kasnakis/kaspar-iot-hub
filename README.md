@@ -30,6 +30,8 @@
 
 Από την έκδοση **1.11.0**, **υπολογισμοί με τύπους** φτιάχνουν νέες χρονοσειρές από υπάρχουσες, π.χ. παροχή από στάθμη και ταχύτητα. Ο διαχειριστής γράφει ή διαλέγει τον τύπο, βλέπει προεπισκόπηση στα δικά του δεδομένα και τον ενεργοποιεί, χωρίς κώδικα ([οδηγός](guides/calculations/README.md)).
 
+Από την έκδοση **1.12.0**, **alarms με συνθήκη** ειδοποιούν για όσα δεν φαίνονται σε ένα μόνο όριο, π.χ. «ρελέ ON χωρίς κατανάλωση για 2 λεπτά» ([οδηγός](guides/alarms/README.md)). Οι μετρητές δείχνουν **κατανάλωση** ανά ώρα, ημέρα ή μήνα, οι καταστάσεις δείχνουν **ON / OFF** αντί για 1 / 0, και οι συσκευές με GPS τη **διαδρομή** τους στον χάρτη ([οδηγός](guides/devices/README.md)).
+
 | Φάκελος | Περιεχόμενο |
 |---|---|
 | [`index.html`](index.html) | Η σελίδα παρουσίασης (GitHub Pages), δίγλωσση |
@@ -72,6 +74,8 @@ New device types are added with **adapters**: a package of channels, units, disc
 Since version **1.10.0**, **multi-station screens** show latest values and charts from up to 30 stations together. A control-room role keeps them open permanently, with access to nothing else ([guide, in Greek](guides/screens/README.md)).
 
 Since version **1.11.0**, **formula calculations** create new time series from existing ones, e.g. discharge from water level and flow velocity. An administrator writes or picks the formula, previews it on real data and activates it, with no code ([guide, in Greek](guides/calculations/README.md)).
+
+Since version **1.12.0**, **condition alarms** report what a single limit cannot show, e.g. "relay ON without consumption for 2 minutes" ([guide, in Greek](guides/alarms/README.md)). Meters show **consumption** per hour, day or month, states read **ON / OFF** instead of 1 / 0, and devices with GPS show their **track** on the map ([guide, in Greek](guides/devices/README.md)).
 
 | Folder | Contents |
 |---|---|
