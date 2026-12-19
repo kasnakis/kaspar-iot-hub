@@ -32,6 +32,8 @@
 
 Από την έκδοση **1.12.0**, **alarms με συνθήκη** ειδοποιούν για όσα δεν φαίνονται σε ένα μόνο όριο, π.χ. «ρελέ ON χωρίς κατανάλωση για 2 λεπτά» ([οδηγός](guides/alarms/README.md)). Οι μετρητές δείχνουν **κατανάλωση** ανά ώρα, ημέρα ή μήνα, οι καταστάσεις δείχνουν **ON / OFF** αντί για 1 / 0, και οι συσκευές με GPS τη **διαδρομή** τους στον χάρτη ([οδηγός](guides/devices/README.md)).
 
+Από την έκδοση **1.13.0**, **έγκαιρη προειδοποίηση**: η στάθμη έχει τρία επίπεδα (Προειδοποίηση, Συναγερμός, Κρίσιμο), και ο **ρυθμός ανόδου** ειδοποιεί πριν φτάσει στο όριο ([οδηγός](guides/alarms/README.md)). Άλλα συστήματα διαβάζουν σταθμούς και μετρήσεις με **κλειδί API** ([οδηγός](guides/api/README.md)). Η αποστολή **SMS** μέσω παρόχου είναι σε δοκιμαστική χρήση.
+
 | Φάκελος | Περιεχόμενο |
 |---|---|
 | [`index.html`](index.html) | Η σελίδα παρουσίασης (GitHub Pages), δίγλωσση |
@@ -76,6 +78,8 @@ Since version **1.10.0**, **multi-station screens** show latest values and chart
 Since version **1.11.0**, **formula calculations** create new time series from existing ones, e.g. discharge from water level and flow velocity. An administrator writes or picks the formula, previews it on real data and activates it, with no code ([guide, in Greek](guides/calculations/README.md)).
 
 Since version **1.12.0**, **condition alarms** report what a single limit cannot show, e.g. "relay ON without consumption for 2 minutes" ([guide, in Greek](guides/alarms/README.md)). Meters show **consumption** per hour, day or month, states read **ON / OFF** instead of 1 / 0, and devices with GPS show their **track** on the map ([guide, in Greek](guides/devices/README.md)).
+
+Since version **1.13.0**, **early warning**: a water level has three steps (warning, alert, critical), and the **rate of rise** reports before the limit is reached ([guide, in Greek](guides/alarms/README.md)). Other systems read stations and measurements with an **API key** ([guide, in Greek](guides/api/README.md)). **SMS** through a provider is in trial use.
 
 | Folder | Contents |
 |---|---|

@@ -346,9 +346,9 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <p lang="el">Νέες χρονοσειρές από υπάρχουσες, π.χ. παροχή από στάθμη και ταχύτητα. Προεπισκόπηση στα δικά σας δεδομένα, υπολογισμός παρελθόντος και ιστορικό αλλαγών, χωρίς κώδικα.</p>
         <p lang="en">New time series from existing ones, e.g. discharge from level and velocity. Preview on your own data, computation of the past and a change history, with no code.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div>
-        <h3><span lang="el">Ειδοποιήσεις</span><span lang="en">Alarms</span></h3>
-        <p lang="el">Συναγερμοί από τους κανόνες ποιότητας και από συνθήκες, π.χ. «ρελέ ON χωρίς κατανάλωση για 2 λεπτά». Δοκιμή στα τελευταία μηνύματα πριν από την ενεργοποίηση, και email μόνο σε μέλη του οργανισμού.</p>
-        <p lang="en">Alarms from the quality rules and from conditions, e.g. "relay ON without consumption for 2 minutes". Try them on recent messages before activation; email goes only to members of the organisation.</p></div>
+        <h3><span lang="el">Έγκαιρη προειδοποίηση</span><span lang="en">Early warning</span></h3>
+        <p lang="el">Στάθμη σε τρία επίπεδα (Προειδοποίηση, Συναγερμός, Κρίσιμο), ρυθμός ανόδου που ειδοποιεί πριν από το όριο, και συνθήκες όπως «ρελέ ON χωρίς κατανάλωση για 2 λεπτά». Δοκιμή στα δικά σας δεδομένα πριν από την ενεργοποίηση. Email μόνο σε μέλη του οργανισμού. SMS μέσω παρόχου, σε δοκιμαστική χρήση.</p>
+        <p lang="en">Water level in three steps (warning, alert, critical), a rate of rise that reports before the limit is reached, and conditions such as "relay ON without consumption for 2 minutes". Try them on your own data before activation. Email goes only to members of the organisation. SMS through a provider is in trial use.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></div>
         <h3><span lang="el">Κατανάλωση και καταστάσεις</span><span lang="en">Consumption and states</span></h3>
         <p lang="el">Μετρητές ενέργειας ή νερού γίνονται κατανάλωση ανά ώρα, ημέρα ή μήνα, με σωστό χειρισμό μηδενισμών και κενών. Οι κωδικοί φαίνονται με λέξεις, π.χ. ON / OFF.</p>
@@ -361,6 +361,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <h3><span lang="el">Οθόνες και βάρδια</span><span lang="en">Screens and control room</span></h3>
         <p lang="el">Τελευταίες τιμές και γραφήματα από έως 30 σταθμούς μαζί. Ο ρόλος «Βάρδια» τις κρατά ανοιχτές σε αίθουσα ελέγχου και δείχνει καθαρά πότε χάθηκε η σύνδεση.</p>
         <p lang="en">Latest values and charts from up to 30 stations together. The control-room role keeps them open and clearly shows when the connection is lost.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M13.5 9.5l2 2"/></svg></div>
+        <h3><span lang="el">Κλειδιά API</span><span lang="en">API keys</span></h3>
+        <p lang="el">Ένα SCADA, το Power BI ή η πλατφόρμα ενός Δήμου διαβάζει σταθμούς, μετρήσεις και ενεργά alarms. Μόνο ανάγνωση, για όσους σταθμούς ορίσετε, με λήξη και άμεση ανάκληση.</p>
+        <p lang="en">A SCADA system, Power BI or a municipal platform reads stations, measurements and active alarms. Read-only, for the stations you choose, with expiry and immediate revocation.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h10M4 17h6"/><path d="M15 16l2 2 4-5"/></svg></div>
         <h3><span lang="el">Κανάλια σε ένα βήμα</span><span lang="en">Channels in one step</span></h3>
         <p lang="el">Η πλατφόρμα διαβάζει τι στέλνει μια νέα συσκευή και προτείνει όνομα, μονάδα και παράμετρο για κάθε κλειδί. Προειδοποιεί όταν μια συσκευή επικοινωνεί αλλά δεν αποθηκεύεται τίποτα.</p>
@@ -532,8 +536,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <img src="marketing/infographic-preview-1.png" alt="Infographic preview">
         <div>
           <h3>Infographic A4</h3>
-          <p lang="el">Η πλατφόρμα σε δύο σελίδες: λειτουργίες, υπολογισμοί, αρχιτεκτονική, ασφάλεια και εγκατάσταση. Έκδοση 1.12.0, για εκτύπωση ή αποστολή.</p>
-          <p lang="en">The platform in two pages: features, calculations, architecture, security and deployment. Version 1.12.0, ready to print or send (in Greek).</p>
+          <p lang="el">Η πλατφόρμα σε δύο σελίδες: λειτουργίες, υπολογισμοί, αρχιτεκτονική, ασφάλεια και εγκατάσταση. Έκδοση 1.13.0, για εκτύπωση ή αποστολή.</p>
+          <p lang="en">The platform in two pages: features, calculations, architecture, security and deployment. Version 1.13.0, ready to print or send (in Greek).</p>
           <p style="margin-top:12px"><a href="marketing/KasPar-IoT_Infographic_Legacy_Geotechnical_Deployment_v2.pdf">PDF →</a></p>
         </div>
       </div>
@@ -552,7 +556,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/thingsboard/README.md"><span lang="el">Σύνδεση ThingsBoard → KasPar-IoT (rule chain)</span><span lang="en">ThingsBoard → KasPar-IoT (rule chain, Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/https/README.md"><span lang="el">HTTPS με Let's Encrypt</span><span lang="en">HTTPS with Let's Encrypt (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/calculations/README.md"><span lang="el">Υπολογισμοί με τύπους</span><span lang="en">Formula calculations (Greek)</span></a></li>
-          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/alarms/README.md"><span lang="el">Alarms και συνθήκες συσκευών</span><span lang="en">Alarms and device conditions (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/alarms/README.md"><span lang="el">Alarms, έγκαιρη προειδοποίηση και SMS</span><span lang="en">Alarms, early warning and SMS (Greek)</span></a></li>
+          <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/api/README.md"><span lang="el">Κλειδιά API για άλλα συστήματα</span><span lang="en">API keys for other systems (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/devices/README.md"><span lang="el">Κατανάλωση, λέξεις καταστάσεων, διαδρομή</span><span lang="en">Consumption, state names, device track (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/screens/README.md"><span lang="el">Οθόνες πολλών σταθμών και «Βάρδια»</span><span lang="en">Multi-station screens and control-room display (Greek)</span></a></li>
           <li><a href="https://github.com/kasnakis/kaspar-iot-hub/blob/main/guides/quality/README.md"><span lang="el">Ποιότητα δεδομένων και κατάλογος παραμέτρων</span><span lang="en">Data quality and parameter catalogue (Greek)</span></a></li>
