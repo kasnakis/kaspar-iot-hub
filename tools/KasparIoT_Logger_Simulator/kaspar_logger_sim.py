@@ -940,8 +940,9 @@ class Simulator:
     def run(self, stop_after: float | None = None) -> None:
         """Ζωντανά: μετρά στο πλέγμα, στέλνει κάθε upload_every_min· Ctrl+C σταματά (η κατάσταση αποθηκεύεται)."""
         t = self.cfg["timing"]
-        target = "τον φάκελο out" if self.dry_run else f"{self.cfg['platform']['host']}:{self.cfg['platform']['port']}"
-        log.info("ζωντανά: %s, μέτρηση κάθε %s λεπτά, αποστολή κάθε %s λεπτά στο %s (%s). Ctrl+C για διακοπή",
+        target = (f"στον φάκελο {self._path(self.cfg['logger']['output_dir'])}" if self.dry_run
+                  else f"στο {self.cfg['platform']['host']}:{self.cfg['platform']['port']}")
+        log.info("ζωντανά: %s, μέτρηση κάθε %s λεπτά, αποστολή κάθε %s λεπτά %s (%s). Ctrl+C για διακοπή",
                  self.cfg["logger"]["name"], t["interval_min"], t["upload_every_min"], target, self.cfg["file"]["format"])
         started = time.monotonic()
         backoff = 60.0
