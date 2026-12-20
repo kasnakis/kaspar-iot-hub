@@ -34,6 +34,8 @@
 
 Από την έκδοση **1.13.0**, **έγκαιρη προειδοποίηση**: η στάθμη έχει τρία επίπεδα (Προειδοποίηση, Συναγερμός, Κρίσιμο), και ο **ρυθμός ανόδου** ειδοποιεί πριν φτάσει στο όριο ([οδηγός](guides/alarms/README.md)). Άλλα συστήματα διαβάζουν σταθμούς και μετρήσεις με **κλειδί API** ([οδηγός](guides/api/README.md)). Η αποστολή **SMS** μέσω παρόχου είναι σε δοκιμαστική χρήση.
 
+Από την έκδοση **1.14.0**, **αναφορές** σε σελίδα, Excel και PDF: ποιες συσκευές σταμάτησαν, τι πήγε στραβά, m³ και kWh ανά σταθμό με σύγκριση, και κάθε μέτρηση ενός σταθμού ανά ημέρα. Στέλνονται μόνες τους με email, και κάθε παραλήπτης λαμβάνει μόνο τους σταθμούς που βλέπει. Τα κενά στα δεδομένα γράφονται, δεν συμπληρώνονται ([οδηγός](guides/reports/README.md)).
+
 | Φάκελος | Περιεχόμενο |
 |---|---|
 | [`index.html`](index.html) | Η σελίδα παρουσίασης (GitHub Pages), δίγλωσση |
@@ -80,6 +82,8 @@ Since version **1.11.0**, **formula calculations** create new time series from e
 Since version **1.12.0**, **condition alarms** report what a single limit cannot show, e.g. "relay ON without consumption for 2 minutes" ([guide, in Greek](guides/alarms/README.md)). Meters show **consumption** per hour, day or month, states read **ON / OFF** instead of 1 / 0, and devices with GPS show their **track** on the map ([guide, in Greek](guides/devices/README.md)).
 
 Since version **1.13.0**, **early warning**: a water level has three steps (warning, alert, critical), and the **rate of rise** reports before the limit is reached ([guide, in Greek](guides/alarms/README.md)). Other systems read stations and measurements with an **API key** ([guide, in Greek](guides/api/README.md)). **SMS** through a provider is in trial use.
+
+Since version **1.14.0**, **reports** as a page, Excel and PDF: which devices stopped, what went wrong, m³ and kWh per station with a comparison, and every measurement of a station per day. They are sent by email on a schedule, and each recipient gets only the stations they can see. Gaps in the data are stated, not filled in ([guide, in Greek](guides/reports/README.md)).
 
 | Folder | Contents |
 |---|---|

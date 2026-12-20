@@ -14,11 +14,12 @@
 | [HTTPS με δημόσιο πιστοποιητικό (Let's Encrypt): DNS, θύρα 80, ενεργοποίηση, ανανέωση](https/README.md) | Markdown | EL |
 | [Ποιότητα δεδομένων και κατάλογος παραμέτρων: κανόνες, πρόταση από τα δεδομένα, προεπισκόπηση, παραδείγματα (1.11.0)](quality/README.md) | Markdown | EL |
 | [Οθόνες πολλών σταθμών και «Βάρδια»: δημιουργία, γραφήματα και τιμές, οθόνη αίθουσας ελέγχου (1.12.0)](screens/README.md) | Markdown | EL |
-| [Alarms, έγκαιρη προειδοποίηση και SMS: τρία επίπεδα, ρυθμός μεταβολής, παραλήπτες, συνθήκες συσκευών (1.13.0)](alarms/README.md) | Markdown | EL |
+| [Alarms, έγκαιρη προειδοποίηση και SMS: τρία επίπεδα, ρυθμός μεταβολής, παραλήπτες, συνθήκες συσκευών (1.14.0)](alarms/README.md) | Markdown | EL |
+| [Αναφορές: δελτίο συσκευών, ανωμαλίες, παραγωγή και κατανάλωση, δελτίο σταθμού, Excel, PDF, email (1.14.0)](reports/README.md) | Markdown | EL |
 | [Κλειδιά API: άλλο σύστημα διαβάζει σταθμούς, μετρήσεις και alarms (1.13.0)](api/README.md) | Markdown | EL |
-| [Συσκευές: λέξεις αντί για αριθμούς, κατανάλωση από μετρητές, έτοιμη Οθόνη, διαδρομή, χρονολόγιο (1.12.0)](devices/README.md) | Markdown | EL |
+| [Συσκευές: λέξεις αντί για αριθμούς, κατανάλωση από μετρητές, έτοιμη Οθόνη, διαδρομή, χρονολόγιο, πεδία μηνύματος (1.14.0)](devices/README.md) | Markdown | EL |
 | [Υπολογισμοί με τύπους: παροχή από στάθμη και ταχύτητα, παρελθόν, δικοί σας τύποι (1.11.0)](calculations/README.md) | Markdown | EL |
 
-Τα δύο βιβλία (PDF / DOCX) περιγράφουν την έκδοση 1.13.0. / The two manuals describe version 1.13.0.
+Τα δύο βιβλία (PDF / DOCX) περιγράφουν την έκδοση 1.13.0. Για τις αναφορές της 1.14.0 δείτε τον [οδηγό](reports/README.md). / The two manuals describe version 1.13.0; for the reports of 1.14.0 see the [guide](reports/README.md).
 
 Τα screenshots είναι από εγκατάσταση επίδειξης με δοκιμαστικά δεδομένα. Οι σταθμοί, οι χρήστες και οι διευθύνσεις είναι επινοημένα· το υπόβαθρο του χάρτη είναι σχηματικό. / Screenshots come from a demo installation with test data; stations, users and addresses are invented, and the map background is schematic.
