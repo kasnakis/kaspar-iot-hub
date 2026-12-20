@@ -2,8 +2,8 @@
 
 | Οδηγός / Guide | Μορφή / Format | Γλώσσα / Language |
 |---|---|---|
-| Βιβλίο χρήσης για τον διαχειριστή οργανισμού / Tenant administrator manual (1.13.0) | [PDF](KasPar-IoT_Tenant_Admin_Manual_GR.pdf) · [DOCX](KasPar-IoT_Tenant_Admin_Manual_GR.docx) | EL |
-| Εγχειρίδιο διαχειριστή πλατφόρμας / Platform administrator manual (1.13.0) | [PDF](KasPar-IoT_Platform_Admin_Manual_GR.pdf) · [DOCX](KasPar-IoT_Platform_Admin_Manual_GR.docx) | EL |
+| Βιβλίο χρήσης για τον διαχειριστή οργανισμού / Tenant administrator manual (1.14.0) | [PDF](KasPar-IoT_Tenant_Admin_Manual_GR.pdf) · [DOCX](KasPar-IoT_Tenant_Admin_Manual_GR.docx) | EL |
+| Εγχειρίδιο διαχειριστή πλατφόρμας / Platform administrator manual (1.14.0) | [PDF](KasPar-IoT_Platform_Admin_Manual_GR.pdf) · [DOCX](KasPar-IoT_Platform_Admin_Manual_GR.docx) | EL |
 | [Εγκατάσταση με Docker: πρώτη εγκατάσταση, θύρες, καθημερινή λειτουργία, αναβάθμιση (1.11.0)](docker/README.md) | Markdown | EL |
 | [ESP32 Universal MQTT Client — εγκατάσταση, TLS, ThingsBoard, Mosquitto, mTLS](../firmware/KasparIoT_Universal_ESP32/README.md) | Markdown | EL |
 | [LoRaWAN μέσω ChirpStack: ίδιο δίκτυο, internet με Let's Encrypt, internet με ιδιωτική CA (1.11.0)](lorawan/README.md) | Markdown | EL |
@@ -20,6 +20,6 @@
 | [Συσκευές: λέξεις αντί για αριθμούς, κατανάλωση από μετρητές, έτοιμη Οθόνη, διαδρομή, χρονολόγιο, πεδία μηνύματος (1.14.0)](devices/README.md) | Markdown | EL |
 | [Υπολογισμοί με τύπους: παροχή από στάθμη και ταχύτητα, παρελθόν, δικοί σας τύποι (1.11.0)](calculations/README.md) | Markdown | EL |
 
-Τα δύο βιβλία (PDF / DOCX) περιγράφουν την έκδοση 1.13.0. Για τις αναφορές της 1.14.0 δείτε τον [οδηγό](reports/README.md). / The two manuals describe version 1.13.0; for the reports of 1.14.0 see the [guide](reports/README.md).
+Τα δύο βιβλία (PDF / DOCX) περιγράφουν την έκδοση 1.14.0. / The two manuals describe version 1.14.0.
 
 Τα screenshots είναι από εγκατάσταση επίδειξης με δοκιμαστικά δεδομένα. Οι σταθμοί, οι χρήστες και οι διευθύνσεις είναι επινοημένα· το υπόβαθρο του χάρτη είναι σχηματικό. / Screenshots come from a demo installation with test data; stations, users and addresses are invented, and the map background is schematic.
