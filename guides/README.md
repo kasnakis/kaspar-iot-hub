@@ -16,10 +16,11 @@
 | [Οθόνες πολλών σταθμών και «Βάρδια»: δημιουργία, γραφήματα και τιμές, οθόνη αίθουσας ελέγχου (1.12.0)](screens/README.md) | Markdown | EL |
 | [Alarms, έγκαιρη προειδοποίηση και SMS: τρία επίπεδα, ρυθμός μεταβολής, παραλήπτες, συνθήκες συσκευών (1.14.0)](alarms/README.md) | Markdown | EL |
 | [Αναφορές: δελτίο συσκευών, ανωμαλίες, παραγωγή και κατανάλωση, δελτίο σταθμού, Excel, PDF, email (1.14.0)](reports/README.md) | Markdown | EL |
+| [Σύνδεση δύο βημάτων (2FA): πρώτη σύνδεση, κωδικός ενεργοποίησης, χαμένο κινητό (1.14.1)](two-factor/README.md) | Markdown | EL |
 | [Κλειδιά API: άλλο σύστημα διαβάζει σταθμούς, μετρήσεις και alarms (1.13.0)](api/README.md) | Markdown | EL |
 | [Συσκευές: λέξεις αντί για αριθμούς, κατανάλωση από μετρητές, έτοιμη Οθόνη, διαδρομή, χρονολόγιο, πεδία μηνύματος (1.14.0)](devices/README.md) | Markdown | EL |
 | [Υπολογισμοί με τύπους: παροχή από στάθμη και ταχύτητα, παρελθόν, δικοί σας τύποι (1.11.0)](calculations/README.md) | Markdown | EL |
 
-Τα δύο βιβλία (PDF / DOCX) περιγράφουν την έκδοση 1.14.0. / The two manuals describe version 1.14.0.
+Τα δύο βιβλία (PDF / DOCX) περιγράφουν την έκδοση 1.14.0· για τον κωδικό ενεργοποίησης της 1.14.1 δείτε τον [οδηγό 2FA](two-factor/README.md). / The two manuals describe version 1.14.0.
 
 Τα screenshots είναι από εγκατάσταση επίδειξης με δοκιμαστικά δεδομένα. Οι σταθμοί, οι χρήστες και οι διευθύνσεις είναι επινοημένα· το υπόβαθρο του χάρτη είναι σχηματικό. / Screenshots come from a demo installation with test data; stations, users and addresses are invented, and the map background is schematic.
