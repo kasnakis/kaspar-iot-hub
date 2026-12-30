@@ -38,6 +38,8 @@
 
 Από την έκδοση **1.14.1**, ένας νέος διαχειριστής στήνει τη **σύνδεση δύο βημάτων** μόνο με κωδικό ενεργοποίησης μίας χρήσης που του δίνει άλλος διαχειριστής ([οδηγός](guides/two-factor/README.md)).
 
+Από την έκδοση **1.15.0**, κάθε σταθμός έχει **δική του καρτέλα**: στοιχεία, φωτογραφίες, εξοπλισμό και ιστορικό επισκέψεων. Τηλέφωνα, οδηγίες πρόσβασης και σειριακοί δεν φαίνονται σε όσους έχουν μόνο προβολή, και από τις φωτογραφίες αφαιρείται η θέση GPS. Ένα κανάλι αλλάζει χρονοσειρά με μία ενέργεια, μαζί με τις τιμές του ([οδηγός](guides/stations/README.md)).
+
 | Φάκελος | Περιεχόμενο |
 |---|---|
 | [`index.html`](index.html) | Η σελίδα παρουσίασης (GitHub Pages), δίγλωσση |
@@ -88,6 +90,8 @@ Since version **1.13.0**, **early warning**: a water level has three steps (warn
 Since version **1.14.0**, **reports** as a page, Excel and PDF: which devices stopped, what went wrong, m³ and kWh per station with a comparison, and every measurement of a station per day. They are sent by email on a schedule, and each recipient gets only the stations they can see. Gaps in the data are stated, not filled in ([guide, in Greek](guides/reports/README.md)).
 
 Since version **1.14.1**, a new administrator sets up **two-factor login** only with a single-use activation code from another administrator ([guide, in Greek](guides/two-factor/README.md)).
+
+Since version **1.15.0**, every station has **its own record**: details, photos, equipment and a history of visits. Phone numbers, access instructions and serial numbers are hidden from view-only users, and the GPS position is removed from photos. A channel moves to another time series in one step, together with its values ([guide, in Greek](guides/stations/README.md)).
 
 | Folder | Contents |
 |---|---|
