@@ -3,7 +3,7 @@
 <p align="center"><b>Από τον αισθητήρα στην απόφαση · From sensor to decision</b></p>
 
 <p align="center">
-  <a href="https://kasnakis.github.io/kaspar-iot-hub/">🌐 Ιστοσελίδα / Website</a> ·
+  <a href="https://kaspar-labs.github.io/kaspar-iot-hub/">🌐 Ιστοσελίδα / Website</a> ·
   <a href="#ελληνικά">Ελληνικά</a> ·
   <a href="#english">English</a>
 </p>
@@ -59,7 +59,7 @@
 |---|---|---|---|
 | Universal ESP32 MQTT Client | MQTT με TLS / mTLS | ESP32 / ESP32-S3 | [οδηγός](firmware/KasparIoT_Universal_ESP32/README.md) |
 | Universal LoRaWAN Client | LoRaWAN (OTAA, EU868) μέσω ChirpStack | Arduino MKR WAN 1310 | [οδηγός](firmware/KasparIoT_Universal_MKR1310/README.md) |
-| Logger Simulator | Αρχεία dataloggers (CSV, HYDRAS 3, TOA5, MIS, ZRXP) μέσω SFTP / FTPS | Windows (.exe) ή Python | [οδηγός](tools/KasparIoT_Logger_Simulator/README.md) · [λήψη .exe](https://github.com/kasnakis/kaspar-iot-hub/releases) |
+| Logger Simulator | Αρχεία dataloggers (CSV, HYDRAS 3, TOA5, MIS, ZRXP) μέσω SFTP / FTPS | Windows (.exe) ή Python | [οδηγός](tools/KasparIoT_Logger_Simulator/README.md) · [λήψη .exe](https://github.com/kaspar-labs/kaspar-iot-hub/releases) |
 
 > ⚠️ Τα εργαλεία δοκιμών είναι **πειραματικές εκδόσεις**. Μην χρησιμοποιείτε παραγωγικά κλειδιά ή κωδικούς σε κοινόχρηστες πλακέτες, και μη στέλνετε τεχνητά δεδομένα σε σταθμούς με πραγματικές μετρήσεις.
 
@@ -112,7 +112,7 @@ One tool for every way data reaches the platform. `firmware/` holds what runs on
 |---|---|---|---|
 | Universal ESP32 MQTT Client | MQTT with TLS / mTLS | ESP32 / ESP32-S3 | [guide](firmware/KasparIoT_Universal_ESP32/README.md) |
 | Universal LoRaWAN Client | LoRaWAN (OTAA, EU868) via ChirpStack | Arduino MKR WAN 1310 | [guide](firmware/KasparIoT_Universal_MKR1310/README.md) |
-| Logger Simulator | Datalogger files (CSV, HYDRAS 3, TOA5, MIS, ZRXP) over SFTP / FTPS | Windows (.exe) or Python | [guide](tools/KasparIoT_Logger_Simulator/README.md) · [download .exe](https://github.com/kasnakis/kaspar-iot-hub/releases) |
+| Logger Simulator | Datalogger files (CSV, HYDRAS 3, TOA5, MIS, ZRXP) over SFTP / FTPS | Windows (.exe) or Python | [guide](tools/KasparIoT_Logger_Simulator/README.md) · [download .exe](https://github.com/kaspar-labs/kaspar-iot-hub/releases) |
 
 > ⚠️ The test tools are **experimental**. Do not use production keys or passwords on shared boards, and do not send synthetic data to stations with real measurements. The guides are currently in Greek.
 
